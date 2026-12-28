@@ -4,8 +4,8 @@
 (() => {
   // Endereço e chave pública: podem ficar no site. Quem protege os dados é o login,
   // junto com as regras do banco (supabase/base.sql). Nunca coloque aqui a chave secreta.
-  const URL_PROJETO = ''; // preenchido na hora de publicar, depois que a conta do dono existir
-  const CHAVE_PUBLICA = '';
+  const URL_PROJETO = 'https://qxkdguaehojsuzccmuvx.supabase.co';
+  const CHAVE_PUBLICA = 'sb_publishable_bqjl5Dop5jXGsCfYGvmI1Q_dWa2k3WP';
   const BALDE = 'arquivos';
   const VALIDADE = 8 * 3600; // segundos que um link de arquivo funciona
 

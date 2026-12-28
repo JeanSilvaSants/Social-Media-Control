@@ -12,23 +12,20 @@ App para organizar os posts de inglês do [@callmejeansilva](https://www.instagr
 
 O app só organiza. Ele não publica nada nas redes.
 
-## Importante: ele não funciona sozinho fora do Claude
+## Como funciona
 
-O app foi feito como uma página do Claude, e os dados e arquivos ficam guardados lá, não neste repositório.
+O site fica no Vercel. Os posts, datas, números, vídeos e capas ficam no Supabase, e só aparecem depois do login. Existe uma conta só: o banco recusa qualquer outra.
 
-Se você baixar o projeto e abrir `app/index.html` no navegador, o visual aparece e o botão **Ver com exemplo** mostra números inventados na aba Números. Já os seus posts, o calendário e o botão de salvar não funcionam.
+O plano grátis do Supabase pausa o projeto depois de uma semana sem uso. Se o app não abrir, entre no painel do Supabase e reative o projeto. Os dados continuam lá.
 
-Para funcionar em outro lugar, seria preciso trocar estas partes do Claude por outros serviços:
-
-| No código | Para que serve |
-| --- | --- |
-| `window.claude.use('db')` | guardar números, posts e datas |
-| `window.claude.use('assets')` e `/_blob/` | guardar e mostrar vídeos e imagens |
-| `window.claude.use('downloads')` | baixar os arquivos |
+Para trocar a senha, use o painel do Supabase, em Authentication > Users.
 
 ## O que tem aqui
 
-- `app/index.html`: o app inteiro (página, visual e código).
+- `app/index.html`: o app (página, visual e código).
+- `app/nuvem.js`: o login e a ligação com o Supabase.
+- `app/vendor/`: a biblioteca do Supabase para o navegador.
+- `supabase/base.sql`: as tabelas e as regras de acesso do banco.
 - `app/img/`: os pôsteres do topo da página.
 - `vercel.json`: diz ao Vercel para publicar só a pasta `app`.
 - `textos/`: os textos prontos para Instagram e TikTok.
@@ -39,9 +36,11 @@ O Vercel coloca no ar o que está no ramo `main`. Os outros ramos geram só uma 
 
 ## O que fica de fora
 
-Este repositório é público. Por isso, não coloque aqui métricas, dados pessoais, senhas ou chaves. Os vídeos também ficam de fora, porque são pesados.
+Este repositório é público. Por isso, não coloque aqui métricas, dados pessoais, senhas ou a chave secreta do Supabase. A chave que está em `nuvem.js` é a pública, feita para ficar no site. Os vídeos também ficam de fora, porque são pesados.
 
 ## Como os dados são organizados
+
+Tudo fica na tabela `documentos`, separado por coleção. Os vídeos e imagens ficam no espaço privado `arquivos`.
 
 | Coleção | O que guarda |
 | --- | --- |

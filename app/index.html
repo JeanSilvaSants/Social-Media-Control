@@ -5,6 +5,9 @@
 <title>Painel de crescimento</title>
 <meta name="claude:search" content="App de redes sociais: números de Instagram e TikTok, biblioteca de vídeos e carrosséis com capa e texto para copiar, e calendário de postagem. A pessoa guarda posts, marca datas, aprova, baixa arquivos e acompanha o crescimento. Visual de pôsteres vintage em cereja, verde, rosa e creme. Também: social media dashboard, content calendar, planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="vendor/supabase.js"></script>
+<script src="nuvem.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Josefin+Sans:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--cereja:#89040d;--verde:#2d6241;--mata:#0b2e13;--vinho:#320014;--rosa:#eb9fb4;--creme:#eee9dd;--fundo:#d9d4c5;--tinta:#17130c;--mostarda:#d69f3a;--suave:#574f41;--linha:#cbc4b1}
@@ -329,7 +332,7 @@ function manchete(){
   const v={ig:variacao('ig','f'),tt:variacao('tt','f')},com=Object.keys(v).filter(k=>v[k]),cresc=com.filter(k=>v[k].dif!=null);
   let h,s;
   if(!st.ex&&st.fase==='abrindo'){h='Abrindo o painel…';s=st.lento?'Está demorando mais que o normal. Continuo tentando.':''}
-  else if(!st.ex&&st.fase==='fora'){h='Não consegui abrir os seus números';s='Eles continuam guardados. Abra esta página pelo Claude, com a sua conta, e tente de novo.'}
+  else if(!st.ex&&st.fase==='fora'){h='Não consegui abrir os seus números';s='Eles continuam guardados. Confira a internet e abra a página de novo. Se o app ficou mais de uma semana parado, reative o projeto no painel do Supabase.'}
   else if(!com.length){h='Seu crescimento começa a contar aqui';s='Ainda não há nenhum número. Anote os seguidores de hoje: esse é o ponto de partida.'}
   else if(!cresc.length){h=nf.format(com.reduce((a,k)=>a+v[k].fim.f,0))+' seguidores: ponto de partida';s='Com o próximo registro, em outro dia, o painel já mostra quanto você cresceu.'}
   else{const t=cresc.reduce((a,k)=>a+v[k].dif,0),b=cresc.map(k=>v[k].base).sort((a,b)=>a.d<b.d?-1:1)[0];
@@ -404,7 +407,7 @@ let aba='numeros',etapa='',mesAt=hoje().slice(0,7),peca=null,midiaDe='';
 const ETP={ideia:'Ideia',gravar:'Falta gravar',aprovar:'Para aprovar',pronto:'Pronto',publicado:'Publicado'};
 const EST={sugerida:'Data sugerida',marcada:'Data marcada',publicada:'Publicado'};
 const SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
-const blob=id=>/^[\w.-]+$/.test(id||'')?'/_blob/'+id:'';
+const blob=id=>/^[\w.-]+$/.test(id||'')?window.arquivoURL(id):'';
 const est=p=>EST[p.estado]?p.estado:'publicada';
 const lug=id=>real.posts.filter(p=>p.peca===id).sort((a,b)=>a.rede<b.rede?-1:1);
 const sit=k=>lug(k.id).some(no)?'publicado':ETP[k.etapa]?k.etapa:'ideia';

@@ -33,6 +33,10 @@ Para funcionar em outro lugar, seria preciso trocar estas partes do Claude por o
 - `vercel.json`: diz ao Vercel para publicar só a pasta `app`.
 - `textos/`: os textos prontos para Instagram e TikTok.
 
+## Como o site é publicado
+
+O Vercel coloca no ar o que está no ramo `main`. Os outros ramos geram só uma versão de teste (Preview).
+
 ## O que fica de fora
 
 Este repositório é público. Por isso, não coloque aqui métricas, dados pessoais, senhas ou chaves. Os vídeos também ficam de fora, porque são pesados.

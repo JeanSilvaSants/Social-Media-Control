@@ -1,0 +1,9 @@
+# Vídeos e áudios são pesados e ficam fora
+*.mp4
+*.mov
+*.m4a
+*.wav
+
+# Chaves e senhas
+.env
+.env.*

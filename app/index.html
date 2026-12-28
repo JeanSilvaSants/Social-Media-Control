@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel de crescimento</title>
+<meta name="claude:search" content="App de redes sociais: números de Instagram e TikTok, biblioteca de vídeos e carrosséis com capa e texto para copiar, e calendário de postagem. A pessoa guarda posts, marca datas, aprova, baixa arquivos e acompanha o crescimento. Visual de pôsteres vintage em cereja, verde, rosa e creme. Também: social media dashboard, content calendar, planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Josefin+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--cereja:#89040d;--verde:#2d6241;--mata:#0b2e13;--vinho:#320014;--rosa:#eb9fb4;--creme:#eee9dd;--fundo:#d9d4c5;--tinta:#17130c;--mostarda:#d69f3a;--suave:#574f41;--linha:#cbc4b1}
+*{box-sizing:border-box;min-width:0}
+#dPeca>header button,.mes button,.setas button{flex:none}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:500 17px/1.45 "Josefin Sans",Futura,"Century Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Abril Fatface",Didot,"Bodoni 72",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:2px solid var(--tinta);background:var(--creme);padding:8px 16px 5px;font-weight:700;border-radius:0}
+button:hover{background:#fff}
+button.forte{background:var(--mostarda)}button.forte:hover{background:#e4b255}
+button.liso{border:0;background:none;padding:8px 6px 5px;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--mostarda);outline-offset:2px}
+[hidden]{display:none!important}
+.faixa{padding-inline:max(5vw,16px)}
+.dentro{max-width:1180px;margin-inline:auto}
+.mural{display:grid;grid-template-columns:repeat(10,1fr);background:var(--tinta);overflow:hidden}
+.mural img{display:block;width:100%;height:auto}
+.abas{background:var(--tinta);display:flex;justify-content:center;gap:4px}
+.abas a{color:var(--creme);text-decoration:none;font-weight:700;font-size:18px;padding:15px 26px 11px;min-height:48px}
+.abas a[aria-current]{background:var(--rosa);color:var(--tinta)}
+.capas{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:18px 14px;padding-block:18px 40px}
+.capas button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}
+.capas button:focus-visible{outline:3px solid var(--mostarda);outline-offset:3px}
+.capas strong{display:block;font-size:18px;line-height:1.2;margin-top:9px;overflow-wrap:anywhere}
+.capas small{font-size:15px;color:var(--suave);display:block;line-height:1.3;margin-top:3px}
+.capa{position:relative;aspect-ratio:4/5;border:3px solid var(--tinta);overflow:hidden;background:var(--creme)}
+.capa img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.capa .num{padding:14px 12px;font-size:clamp(20px,5.4vw,27px);overflow-wrap:anywhere}
+.selo{position:absolute;left:0;bottom:0;background:var(--creme);color:var(--tinta);font:700 15px/1.2 "Josefin Sans",sans-serif;padding:7px 10px 4px;border:solid var(--tinta);border-width:3px 3px 0 0}
+.selo.aprovar{background:var(--mostarda)}.selo.pronto{background:var(--rosa)}.selo.publicado{background:var(--verde);color:var(--creme)}
+.c0{background:var(--verde);color:var(--creme)}.c1{background:var(--vinho);color:var(--rosa)}.c2{background:var(--mostarda);color:var(--tinta)}.c3{background:var(--cereja);color:var(--creme)}
+.titulo .acoes{margin-top:16px}
+.prox{background:var(--mata);color:var(--creme);padding-block:26px}
+.prox .dentro{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.prox .capa{width:clamp(104px,20vw,170px)}
+.prox h1{font-size:clamp(28px,5.4vw,52px)}
+.prox p{margin-top:10px}.prox .acoes{margin-top:14px}.prox button{color:var(--tinta)}
+.mes{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:20px}
+.mes h2{font-size:clamp(22px,6.2vw,30px)}.mes div{display:flex;gap:6px;flex:none}.mes button{padding-inline:13px}
+.grade{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:12px}
+.grade>b{text-align:center;font-size:14px;padding:4px 0}
+.dia{background:var(--creme);min-height:clamp(74px,13vw,150px);padding:3px;position:relative;display:flex;flex-direction:column;gap:3px}
+.dia.fora{background:none}.dia.hj{outline:3px solid var(--cereja);outline-offset:-1px;z-index:1}
+.dia span{font-size:14px;line-height:1.3;padding-left:2px}
+.dia button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;max-width:92px;margin-inline:auto}
+.dia button:focus-visible{outline:3px solid var(--mostarda)}
+.dia .mais{flex:1;max-width:none;min-height:30px}
+.mini{aspect-ratio:4/5;overflow:hidden;border:2px solid var(--verde);position:relative;background:var(--creme)}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.mini.sugerida{border:2px dashed var(--tinta)}.mini.sugerida img{opacity:.62}
+.mini.publicada{border-color:var(--tinta)}
+.mini.publicada::after{content:"✓";position:absolute;right:0;bottom:0;background:var(--verde);color:var(--creme);font:700 14px/18px sans-serif;width:18px;text-align:center}
+.mini .num{font-size:11px;padding:3px;overflow:hidden;line-height:1.05}
+.agenda{list-style:none;margin:18px 0 40px;padding:0;border:3px solid var(--tinta);background:var(--creme)}
+.agenda li+li{border-top:2px solid var(--linha)}
+.agenda button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:3.4em 1fr;gap:12px;width:100%;padding:13px 16px 10px;align-items:center}
+.agenda button:hover{background:#fff}.agenda button:focus-visible{outline:3px solid var(--mostarda);outline-offset:-3px}
+.agenda .num{font-size:28px;line-height:1}.agenda .num small{display:block;font:500 14px/1.2 "Josefin Sans",sans-serif}
+.agenda strong{display:block;font-size:18px;line-height:1.2}.agenda span small{font-size:15px;color:var(--suave)}
+.chip{display:inline-block;font-weight:700;font-size:15px;line-height:1.2;padding:5px 9px 2px;background:var(--linha)}
+.chip.marcada{background:var(--rosa)}.chip.publicada{background:var(--verde);color:var(--creme)}
+#dPeca{width:min(860px,calc(100vw - 16px));max-height:calc(100dvh - 16px)}
+#dPeca>header{position:sticky;top:0;z-index:2;background:var(--rosa);border-bottom:3px solid var(--tinta);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px 18px}
+#dPeca>header h2{all:unset;font:400 25px/1.1 "Abril Fatface",Georgia,serif;overflow-wrap:anywhere}
+.miolo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;padding:18px}
+.miolo section+section{margin-top:22px}
+.miolo h3{font-size:22px;margin-bottom:8px}
+.miolo video{display:block;width:100%;max-height:72dvh;background:var(--tinta);border:3px solid var(--tinta)}
+.rolo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border:3px solid var(--tinta);background:var(--tinta)}
+.rolo img{flex:0 0 100%;width:100%;scroll-snap-align:start;display:block}
+.setas{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.texto{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:2px solid var(--linha);padding:12px 13px 9px;font-size:16px;max-height:340px;overflow:auto}
+.sob{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.linha{border-top:2px solid var(--linha);padding:11px 0 9px}
+textarea{font:inherit;font-size:17px;width:100%;border:2px solid var(--tinta);background:#fff;padding:9px 10px;border-radius:0;resize:vertical}
+.marca{display:flex;align-items:center;gap:10px;min-height:44px}.marca input{width:24px;min-height:24px;height:24px;accent-color:var(--cereja)}
+.xadrez{height:16px;background:conic-gradient(var(--tinta) 25%,var(--creme) 0 50%,var(--tinta) 0 75%,var(--creme) 0) 0 0/16px 16px}
+.abre{background:var(--cereja);color:var(--creme);padding-block:30px 26px}
+.abre .dentro{display:grid;gap:20px}
+h1{font-size:clamp(38px,7.2vw,68px)}
+.abre p{font-size:19px;max-width:56ch;margin-top:12px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.abre button{color:var(--tinta)}
+.aviso{background:var(--mostarda);padding-block:10px;position:sticky;top:0;z-index:5;border-bottom:3px solid var(--tinta)}
+.aviso .dentro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;font-weight:700}
+.barra{padding-block:18px 0}
+.barra .dentro{display:flex;flex-wrap:wrap;gap:12px 24px}
+.seg{display:flex;border:2px solid var(--tinta);background:var(--creme);max-width:100%;overflow-x:auto}
+.seg button{border:0;border-right:2px solid var(--tinta);background:none;padding-inline:13px;flex:1 0 auto}
+.seg button:last-child{border:0}
+.seg button[aria-pressed=true]{background:var(--tinta);color:var(--creme)}
+.redes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px;padding-block:18px 36px}
+.cartao{background:var(--creme);border:3px solid var(--tinta);display:flex;flex-direction:column}
+.cartao>header{padding:12px 18px 9px;color:var(--creme)}
+.cartao>header h2{font-size:26px}
+.ig>header{background:var(--cereja)}.tt>header{background:var(--verde)}
+.corpo{padding:18px;display:grid;gap:18px}
+.topo{display:flex;align-items:flex-end;gap:8px 18px;flex-wrap:wrap}
+.topo .num{font-size:clamp(56px,11vw,84px);line-height:.95}
+.topo b{display:block;font-size:20px}
+.topo span{color:var(--suave)}
+.meta{display:grid;gap:6px}
+.meta div{height:14px;background:var(--fundo);border:2px solid var(--tinta)}
+.meta i{display:block;height:100%;background:var(--mostarda)}
+.graf{position:relative}
+.graf h3{font:700 17px/1.3 "Josefin Sans",sans-serif;margin-bottom:6px}
+.graf svg{display:block;width:100%;height:210px;touch-action:pan-y}
+.graf text{font:500 14px "Josefin Sans",sans-serif;fill:var(--suave)}
+.dica{position:absolute;pointer-events:none;background:var(--tinta);color:var(--creme);padding:7px 11px 4px;font-size:15px;line-height:1.3;white-space:nowrap;top:26px}
+.dica b{display:block;font-size:18px}
+.vazio{border:2px dashed var(--suave);min-height:150px;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:18px;color:var(--suave)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:2px solid var(--linha);padding-top:14px}
+.dupla .num{font-size:30px}
+.dupla span{display:block;font-size:15px;color:var(--suave);line-height:1.25}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 4px 6px;border-top:1px solid var(--linha)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{white-space:nowrap}
+td button{min-height:44px;padding:4px!important}
+.titulo{background:var(--rosa);padding-block:22px 18px;border-block:3px solid var(--tinta)}
+.titulo h2{font-size:clamp(30px,5vw,44px)}
+.titulo p{margin-top:8px;max-width:62ch}
+.posts{padding-block:18px 36px}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+label{display:grid;gap:4px;font-weight:700;font-size:16px}
+input,select{min-height:46px;width:100%;border:2px solid var(--tinta);background:#fff;padding:9px 10px 6px;border-radius:0;font-size:17px;font-weight:500}
+.lista{list-style:none;margin:0;padding:0;border:3px solid var(--tinta);background:var(--creme)}
+.lista li+li{border-top:2px solid var(--linha)}
+.lista button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 14px;width:100%;padding:14px 18px 12px}
+.lista button:hover{background:#fff}
+.lista button:focus-visible{outline:3px solid var(--mostarda);outline-offset:-3px}
+.lista strong{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.lista .num{font-size:26px;text-align:right}
+.lista small{font-size:15px;color:var(--suave)}
+.lista .dir{text-align:right}
+.lista .dir.alto{color:var(--cereja);font-weight:700}
+.trilho{grid-column:1/-1;height:14px;background:var(--fundo)}
+.trilho i{display:block;height:100%;background:#8d836f;border-radius:0 4px 4px 0;min-width:3px}
+.trilho i.alto{background:var(--cereja)}
+.formatos{margin-top:18px;display:grid;gap:10px}
+.formatos h3{font-size:24px}
+.formatos div{display:grid;grid-template-columns:6.5em 1fr auto;gap:12px;align-items:center}
+.ritmo{background:var(--mata);color:var(--creme);padding-block:32px 34px}
+.ritmo .dentro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 40px;align-items:end}
+.ritmo h2{font-size:clamp(30px,5vw,44px)}
+.ritmo p{margin-top:10px;max-width:46ch}
+.semanas{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end;text-align:center;font-size:14px}
+.semanas div{display:grid;gap:5px}
+.semanas b{font-size:18px}
+.semanas i{display:block;width:min(24px,100%);margin-inline:auto;background:var(--rosa);border-radius:4px 4px 0 0}
+.semanas i.zero{background:none;border-bottom:2px solid var(--rosa);border-radius:0}
+.liga{padding-block:32px}
+.liga .dentro{display:grid;grid-template-columns:auto 1fr;gap:18px 24px;align-items:start}
+.liga img{width:clamp(90px,16vw,150px);transform:rotate(-3deg);box-shadow:3px 5px 0 #17130c33}
+.liga h2{font-size:30px;margin-bottom:10px}
+.liga p+p{margin-top:10px}
+.liga p{max-width:62ch}
+footer{background:var(--cereja);color:var(--creme);text-align:center;padding:26px 16px 22px}
+footer .num{font-size:30px}
+dialog{border:3px solid var(--tinta);background:var(--creme);color:var(--tinta);padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#17130cb0}
+dialog h2{background:var(--rosa);padding:16px 18px 12px;font-size:28px;border-bottom:3px solid var(--tinta)}
+form{padding:18px;display:grid;gap:14px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-items:end}
+form small{font-size:15px;color:var(--suave);font-weight:500}
+.erro{color:var(--cereja);font-weight:700}
+.pe{display:flex;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;left:50%;translate:-50% 0;bottom:18px;background:var(--tinta);color:var(--creme);padding:8px 16px;display:flex;align-items:center;gap:14px;z-index:9;max-width:calc(100vw - 24px)}
+.toast button{color:var(--rosa)}
+@media(max-width:700px){body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}.abas{position:fixed;inset:auto 0 0;z-index:6;border-top:3px solid var(--tinta);padding-bottom:env(safe-area-inset-bottom,0px);gap:0}.abas a{flex:1;text-align:center;padding:17px 4px 12px}.toast{bottom:76px!important}.capas{grid-template-columns:1fr 1fr}.seg button{padding-inline:9px}.mural{grid-template-columns:repeat(5,1fr)}.mural img:nth-child(n+6){display:none}.liga .dentro{grid-template-columns:1fr}.liga img{display:none}}
+</style>
+</head>
+<body>
+<div class="mural" aria-hidden="true"><img src="img/reuniao.webp" alt=""><img src="img/eu.webp" alt=""><img src="img/xadrez.webp" alt=""><img src="img/celular.webp" alt=""><img src="img/otimo.webp" alt=""><img src="img/folha.webp" alt=""><img src="img/boca.webp" alt=""><img src="img/semana.webp" alt=""><img src="img/fale.webp" alt=""><img src="img/enviar.webp" alt=""></div>
+<nav class="abas" aria-label="Partes do app"><a href="#numeros">Números</a><a href="#posts">Posts</a><a href="#calendario">Calendário</a></nav>
+<div id="v-numeros">
+<div class="aviso faixa" id="aviso" hidden><div class="dentro"><span>Números de exemplo, inventados. Não são os seus.</span><button id="sairEx">Voltar aos meus números</button></div></div>
+<section class="abre faixa"><div class="dentro">
+  <div><h1 id="manchete">Abrindo o painel…</h1><p id="sub"></p></div>
+  <div class="acoes"><button class="forte" id="bNum">Anotar números</button><button id="bMeta">Metas</button><button id="bEx">Ver com exemplo</button></div>
+</div></section>
+<div class="xadrez"></div>
+<div class="barra faixa"><div class="dentro"><div class="seg" id="sPer" role="group" aria-label="Período"></div><div class="seg" id="sMet" role="group" aria-label="O que mostrar no gráfico"></div></div></div>
+<main>
+<div class="faixa"><div class="dentro redes" id="redes"></div></div>
+<section class="titulo faixa"><div class="dentro"><h2>O que funcionou</h2><p>Seus posts do período, do melhor para o pior. Os que passaram bem do seu normal ficam em cereja: são os que vale repetir.</p></div></section>
+<section class="posts faixa"><div class="dentro">
+  <div class="filtros"><label for="fOrd">Ordenar por<select id="fOrd"></select></label><label for="fRede">Rede<select id="fRede"><option value="">As duas</option><option value="ig">Instagram</option><option value="tt">TikTok</option></select></label><button class="forte" id="bPost">Adicionar post</button></div>
+  <div id="posts"></div>
+</div></section>
+<section class="ritmo faixa"><div class="dentro"><div><h2 id="rTit">Ritmo de posts</h2><p id="rTxt"></p></div><div class="semanas" id="semanas"></div></div></section>
+<section class="liga faixa"><div class="dentro"><img src="img/celular.webp" alt=""><div><h2 id="cTit">Atualização automática: desligada</h2><div id="cTxt"></div></div></div></section>
+</main>
+</div>
+<div id="v-posts" hidden>
+<section class="titulo faixa"><div class="dentro"><h2 id="bTit">Posts</h2><p>Tudo o que já criamos: vídeos, carrosséis, capas e textos. Toque em um para ver, copiar o texto e marcar a data.</p><div class="acoes"><button class="forte" id="bNova">Guardar um post</button></div></div></section>
+<div class="barra faixa"><div class="dentro"><div class="seg" id="sEtapa" role="group" aria-label="Mostrar"></div></div></div>
+<div class="faixa"><div class="dentro capas" id="capas"></div></div>
+</div>
+<div id="v-calendario" hidden>
+<section class="prox faixa"><div class="dentro" id="prox"></div></section>
+<div class="xadrez"></div>
+<div class="faixa"><div class="dentro">
+<div class="mes"><h2 id="mTit"></h2><div><button id="mAnt" aria-label="Mês anterior">‹</button><button id="mHoje">Hoje</button><button id="mProx" aria-label="Próximo mês">›</button></div></div>
+<div class="grade" id="grade"></div>
+<p style="margin-top:12px;font-size:16px">Borda tracejada é data sugerida. Borda verde é data que você confirmou. O ✓ é post publicado. Toque num dia livre para marcar um post.</p>
+<ul class="agenda" id="agenda"></ul>
+</div></div>
+</div>
+<div class="xadrez"></div>
+<footer><div class="num">@callmejeansilva</div>Real English. Real Conversations.</footer>
+
+<dialog id="dNum" aria-labelledby="tNum"><h2 id="tNum">Anotar números</h2><form id="fNum" novalidate>
+  <div class="par"><label for="nRede">Rede<select id="nRede"><option value="ig">Instagram</option><option value="tt">TikTok</option></select></label><label for="nDia">Dia<input id="nDia" type="date"></label></div>
+  <label for="nF">Seguidores no total<input id="nF" inputmode="decimal" autocomplete="off"></label>
+  <div class="par"><label for="nV">Visualizações<input id="nV" inputmode="decimal" autocomplete="off"></label><label for="nP">Visitas ao perfil<input id="nP" inputmode="decimal" autocomplete="off"></label></div>
+  <small id="nAjuda"></small>
+  <p class="erro" id="nErro" role="alert" hidden></p>
+  <div class="pe"><button class="forte" type="submit">Salvar</button><button type="button" data-fecha>Cancelar</button></div>
+</form></dialog>
+<dialog id="dPost" aria-labelledby="tPost"><h2 id="tPost">Adicionar post</h2><form id="fPost" novalidate>
+  <label for="pT">Nome do post<input id="pT" autocomplete="off" maxlength="120"></label>
+  <div class="par"><label for="pRede">Rede<select id="pRede"><option value="ig">Instagram</option><option value="tt">TikTok</option></select></label><label for="pTipo">Formato<select id="pTipo"><option>Vídeo</option><option>Carrossel</option><option>Foto</option><option>Story</option></select></label>
+  <label for="pDia">Publicado em<input id="pDia" type="date"></label><label for="pV">Visualizações<input id="pV" inputmode="decimal" autocomplete="off"></label>
+  <label for="pL">Curtidas<input id="pL" inputmode="decimal" autocomplete="off"></label><label for="pC">Comentários<input id="pC" inputmode="decimal" autocomplete="off"></label>
+  <label for="pE">Envios<input id="pE" inputmode="decimal" autocomplete="off"></label><label for="pS">Salvamentos<input id="pS" inputmode="decimal" autocomplete="off"></label></div>
+  <small>Pode deixar em branco o que você não souber e completar depois.</small>
+  <p class="erro" id="pErro" role="alert" hidden></p>
+  <div class="pe"><button class="forte" type="submit">Salvar</button><button type="button" data-fecha>Cancelar</button><button type="button" class="liso" id="pApaga" hidden>Apagar post</button></div>
+</form></dialog>
+<dialog id="dMeta" aria-labelledby="tMeta"><h2 id="tMeta">Metas</h2><form id="fMeta" novalidate>
+  <div class="par"><label for="mI">Seguidores no Instagram<input id="mI" inputmode="decimal" autocomplete="off"></label><label for="mT">Seguidores no TikTok<input id="mT" inputmode="decimal" autocomplete="off"></label></div>
+  <label for="mS">Posts por semana<input id="mS" inputmode="decimal" autocomplete="off"></label>
+  <p class="erro" id="mErro" role="alert" hidden></p>
+  <div class="pe"><button class="forte" type="submit">Salvar</button><button type="button" data-fecha>Cancelar</button></div>
+</form></dialog>
+<dialog id="dPeca" aria-labelledby="kTit"><header><h2 id="kTit"></h2><button type="button" data-fecha>Fechar</button></header><div class="miolo"><div id="kMidia"></div><div id="kInfo"></div></div></dialog>
+<dialog id="dData" aria-labelledby="tData"><h2 id="tData">Marcar data</h2><form id="fData" novalidate>
+  <label for="xPeca">Post<select id="xPeca"></select></label>
+  <div><label class="marca" for="xIg"><input type="checkbox" id="xIg">Instagram</label><label class="marca" for="xTt"><input type="checkbox" id="xTt">TikTok</label></div>
+  <div class="par"><label for="xDia">Dia<input id="xDia" type="date"></label><label for="xHora">Horário<input id="xHora" maxlength="24" placeholder="de manhã, 18h…" autocomplete="off"></label></div>
+  <small>Desmarcar uma rede tira a data dela. Quem publica é você: o app só organiza.</small>
+  <p class="erro" id="xErro" role="alert" hidden></p>
+  <div class="pe"><button class="forte" type="submit">Salvar</button><button type="button" data-fecha>Cancelar</button></div>
+</form></dialog>
+<dialog id="dFicha" aria-labelledby="tFicha"><h2 id="tFicha">Guardar um post</h2><form id="fFicha" novalidate>
+  <label for="yT">Nome<input id="yT" maxlength="120" autocomplete="off"></label>
+  <div class="par"><label for="yTipo">Formato<select id="yTipo"><option>Vídeo</option><option>Carrossel</option><option>Foto</option><option>Story</option></select></label><label for="yEtapa">Situação<select id="yEtapa"></select></label></div>
+  <label for="yArq">Vídeo, capa ou imagens<input id="yArq" type="file" multiple accept="video/mp4,video/webm,image/jpeg,image/png,image/webp"></label>
+  <small>Até 32 MB por arquivo. Vídeo maior: mande na conversa com o Claude e ele guarda aqui.</small>
+  <label for="yIg">Texto do Instagram<textarea id="yIg" rows="5"></textarea></label>
+  <label for="yTt">Texto do TikTok<textarea id="yTt" rows="3"></textarea></label>
+  <label for="yN">Anotações ou roteiro<textarea id="yN" rows="4"></textarea></label>
+  <p class="erro" id="yErro" role="alert" hidden></p>
+  <div class="pe"><button class="forte" type="submit">Salvar</button><button type="button" data-fecha>Cancelar</button><button type="button" class="liso" id="yApaga" hidden>Apagar</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden><span></span><button class="liso" hidden>Desfazer</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const REDES={ig:'Instagram',tt:'TikTok'};
+const MET={f:'Seguidores',v:'Visualizações',p:'Visitas ao perfil'};
+const ORD={v:'Visualizações',e:'Envios',s:'Salvamentos',l:'Curtidas',c:'Comentários',t:'Engajamento'};
+const PER=[[7,'7 dias'],[30,'30 dias'],[90,'90 dias'],[0,'Tudo']];
+const ehNum=x=>typeof x==='number'&&isFinite(x);
+const nf=new Intl.NumberFormat('pt-BR'),n1=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+const curto=n=>(n=Math.round(n))>=1e6?n1.format(n/1e6)+' mi':n>=1e4?n1.format(n/1e3)+' mil':nf.format(n);
+const sinal=n=>(n>0?'+':n<0?'−':'')+nf.format(Math.abs(n));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const data=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d,12)};
+const menos=(s,n)=>{const d=data(s);d.setDate(d.getDate()-n);return iso(d)};
+const hoje=()=>iso(new Date());
+const dm=s=>{const d=data(s);return d.getDate()+' '+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][d.getMonth()]};
+const valida=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&iso(data(s))===s;
+// Aceita "1.234", "12,3 mil", "1.2K". Vazio = null, inválido = NaN.
+const ler=t=>{t=t.trim().toLowerCase();if(!t)return null;const m=t.match(/^([\d.,\s]+)(mil|k|mi|m)?$/);if(!m)return NaN;
+  if(m[2]){const x=parseFloat(m[1].replace(/\s/g,'').replace(',','.'));return Math.round(x*(m[2]==='k'||m[2]==='mil'?1e3:1e6))}
+  const c=m[1].trim();if(!/^\d+$|^\d{1,3}([.,\s]\d{3})+$/.test(c))return NaN;return parseInt(c.replace(/\D/g,''),10)};
+const mediana=a=>{a=[...a].sort((x,y)=>x-y);const k=a.length>>1;return a.length%2?a[k]:(a[k-1]+a[k])/2};
+
+let guard={};try{guard=JSON.parse(localStorage.painel||'{}')}catch{}
+const st={per:[7,30,90,0].includes(guard.per)?guard.per:30,met:MET[guard.met]?guard.met:'f',ord:ORD[guard.ord]?guard.ord:'v',rede:'',ex:false,fase:'abrindo',db:null,lento:false};
+const lembra=()=>{try{localStorage.painel=JSON.stringify({per:st.per,met:st.met,ord:st.ord})}catch{}};
+const real={dias:{ig:[],tt:[]},posts:[],pecas:[],metas:{},con:{}};
+let exemplo=null,editando=null;
+
+function fazExemplo(){
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,h=hoje(),dias={ig:[],tt:[]};
+  for(const[k,ini,g]of[['ig',400,4],['tt',150,6]]){let f=ini;for(let i=60;i>=0;i-=2){f+=Math.round(g*2*r()*(1.6-i/60));dias[k].push({d:menos(h,i),f,v:Math.round(f*(9+r()*4)),p:Math.round(f*(.5+r()*.3))})}}
+  const posts=[];['Vídeo A','Carrossel A','Vídeo B','Vídeo C','Carrossel B','Vídeo D','Foto A','Vídeo E','Vídeo F'].forEach((t,i)=>{const v=Math.round((i%4===0?4200:900)*(.7+r()*.6));posts.push({id:'x'+i,t:t+' de exemplo',rede:i%3===2?'tt':'ig',tipo:t.split(' ')[0],d:menos(h,2+i*5),v,l:Math.round(v*.06),c:Math.round(v*.007),e:Math.round(v*.015*(.5+r())),s:Math.round(v*.02*(.5+r()))})});
+  return{dias,posts,metas:{ig:1000,tt:1000,semana:3},con:{}};
+}
+const no=p=>!p.estado||p.estado==='publicada';
+const D=()=>st.ex?exemplo:{...real,posts:real.posts.filter(no)};
+const inicio=()=>st.per?menos(hoje(),st.per):'0000-00-00';
+// Base = último registro até o começo do período; se não houver, o primeiro dentro dele.
+function variacao(rede,m){
+  const a=D().dias[rede].filter(x=>ehNum(x[m])),i=inicio();if(!a.length)return null;
+  const fim=a[a.length-1];let b=null;for(const x of a)if(x.d<=i)b=x;
+  b=b||a.find(x=>x.d>=i)||fim;
+  return{fim,base:b,dif:fim===b?null:fim[m]-b[m]};
+}
+const quando=b=>'desde '+dm(b.d);
+
+function seg(id,ops,val,fn){$(id).innerHTML=ops.map(([k,t])=>`<button aria-pressed="${k==val}" data-k="${k}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.k);lembra();pinta();$(id).querySelector('[aria-pressed=true]').focus()}}}
+
+function pinta(){
+  const d=D();
+  $('aviso').hidden=!st.ex;$('bEx').hidden=st.ex;
+  seg('sPer',PER,st.per,k=>st.per=+k);seg('sMet',Object.entries({...MET,p:'Visitas'}),st.met,k=>st.met=k);
+  manchete();
+  $('redes').innerHTML=Object.keys(REDES).map(cartao).join('');
+  for(const r in REDES)desenha(r);
+  pintaPosts(d);pintaRitmo(d);pintaCon(d);pintaApp();
+}
+function manchete(){
+  const v={ig:variacao('ig','f'),tt:variacao('tt','f')},com=Object.keys(v).filter(k=>v[k]),cresc=com.filter(k=>v[k].dif!=null);
+  let h,s;
+  if(!st.ex&&st.fase==='abrindo'){h='Abrindo o painel…';s=st.lento?'Está demorando mais que o normal. Continuo tentando.':''}
+  else if(!st.ex&&st.fase==='fora'){h='Não consegui abrir os seus números';s='Eles continuam guardados. Abra esta página pelo Claude, com a sua conta, e tente de novo.'}
+  else if(!com.length){h='Seu crescimento começa a contar aqui';s='Ainda não há nenhum número. Anote os seguidores de hoje: esse é o ponto de partida.'}
+  else if(!cresc.length){h=nf.format(com.reduce((a,k)=>a+v[k].fim.f,0))+' seguidores: ponto de partida';s='Com o próximo registro, em outro dia, o painel já mostra quanto você cresceu.'}
+  else{const t=cresc.reduce((a,k)=>a+v[k].dif,0),b=cresc.map(k=>v[k].base).sort((a,b)=>a.d<b.d?-1:1)[0];
+    h=(st.ex?'Exemplo: ':'')+(t===0?'mesmo número de seguidores':sinal(t)+(Math.abs(t)===1?' seguidor':' seguidores'))+' '+quando(b);if(!st.ex)h=h[0].toUpperCase()+h.slice(1);
+    s=cresc.map(k=>`${REDES[k]}: ${sinal(v[k].dif)}`).join('. ')+'.'}
+  $('manchete').textContent=h;$('sub').textContent=s;
+}
+function cartao(r){
+  const v=variacao(r,'f'),meta=D().metas[r],dias=D().dias[r];
+  const topo=v?`<div class="topo"><div class="num">${nf.format(v.fim.f)}</div><div><b>${v.dif==null?'primeiro registro':sinal(v.dif)+' '+quando(v.base)}</b><span>seguidores em ${dm(v.fim.d)}</span></div></div>`:`<div class="topo"><div class="num">—</div><div><b>${st.ex||st.fase==='ok'?'sem número ainda':st.fase==='fora'?'não abriu':'carregando'}</b><span>seguidores</span></div></div>`;
+  let m='';if(ehNum(meta)&&meta>0){const pc=v?Math.min(100,v.fim.f/meta*100):0;m=`<div class="meta"><span>${v&&v.fim.f>=meta?'Meta batida: ':v?`Faltam ${nf.format(meta-v.fim.f)} para a meta de `:'Meta: '}${nf.format(meta)}</span><div><i style="width:${pc}%"></i></div></div>`}
+  const q=['v','p'].map(k=>{const x=variacao(r,k);return`<div><div class="num">${x?curto(x.fim[k]):'—'}</div><span>${MET[k].toLowerCase()} em ${r==='ig'?30:28} dias${x&&x.dif!=null?`<br>${sinal(x.dif)} ${quando(x.base)}`:''}</span></div>`}).join('');
+  const tab=dias.length?`<details><summary>Ver todos os registros</summary><table><thead><tr><th>Dia</th><th>Seguid.</th><th>Visualiz.</th><th>Visitas</th>${st.ex?'':'<th></th>'}</tr></thead><tbody>${[...dias].reverse().slice(0,120).map(x=>`<tr><td>${dm(x.d)}</td>${['f','v','p'].map(k=>`<td>${ehNum(x[k])?curto(x[k]):'—'}</td>`).join('')}${st.ex?'':`<td><button class="liso" data-dia="${r}|${esc(x.d)}" aria-label="Editar ${dm(x.d)}">Editar</button></td>`}</tr>`).join('')}</tbody></table></details>`:'';
+  return`<section class="cartao ${r}"><header><h2>${REDES[r]}</h2></header><div class="corpo">${topo}${m}<div class="graf" id="g-${r}"></div><div class="dupla">${q}</div>${tab}</div></section>`;
+}
+function desenha(r){
+  const el=$('g-'+r),m=st.met,i=inicio(),a=D().dias[r].filter(x=>ehNum(x[m])&&x.d>=i);
+  const tit=MET[m]+(m==='f'?'':` (soma de ${r==='ig'?30:28} dias)`);
+  if(!a.length){const tem=D().dias[r].some(x=>ehNum(x[m]));el.innerHTML=`<h3>${tit}</h3><div class="vazio"><span>${tem?'Nada anotado neste período.':'A curva aparece aqui depois do primeiro registro.'}</span>${st.ex?'':`<button data-novo="${r}">Anotar ${REDES[r]}</button>`}</div>`;return}
+  el.innerHTML=`<h3>${tit}</h3><svg tabindex="0" role="img" aria-label="${tit} no ${REDES[r]}: de ${nf.format(a[0][m])} em ${dm(a[0].d)} a ${nf.format(a[a.length-1][m])} em ${dm(a[a.length-1].d)}"></svg><div class="dica" hidden></div>`;
+  const svg=el.querySelector('svg'),dica=el.querySelector('.dica'),W=svg.clientWidth,H=210,cor=r==='ig'?'var(--cereja)':'var(--verde)';
+  let lo=Math.min(...a.map(x=>x[m])),hi=Math.max(...a.map(x=>x[m]));
+  const bruto=Math.max(hi-lo,2)/2,p10=10**Math.floor(Math.log10(bruto)),passo=Math.max(1,[1,2,5,10].find(k=>k*p10>=bruto)*p10);
+  lo=Math.floor(lo/passo)*passo;hi=Math.max(Math.ceil(hi/passo)*passo,lo+passo);
+  const tk=[];for(let t=lo;t<=hi+1e-9;t+=passo)tk.push(t);
+  const L=Math.max(...tk.map(t=>curto(t).length))*8+10,R=14,T=12,B=28,t0=+data(a[0].d),t1=+data(a[a.length-1].d);
+  const X=x=>t1===t0?(L+W-R)/2:L+(+data(x.d)-t0)/(t1-t0)*(W-L-R),Y=v=>H-B-(v-lo)/(hi-lo)*(H-T-B);
+  const u=a[a.length-1];
+  svg.innerHTML=tk.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--linha)"/><text x="${L-8}" y="${Y(t)+5}" text-anchor="end">${curto(t)}</text>`).join('')
+   +(a.length>1?`<text x="${L}" y="${H-6}">${dm(a[0].d)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${dm(u.d)}</text>`:`<text x="${X(u)}" y="${H-6}" text-anchor="middle">${dm(u.d)}</text>`)
+   +`<polyline points="${a.map(x=>X(x)+','+Y(x[m])).join(' ')}" fill="none" stroke="${cor}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line class="mira" y1="${T}" y2="${H-B}" stroke="var(--tinta)" visibility="hidden"/><circle r="6" cx="${X(u)}" cy="${Y(u[m])}" fill="${cor}" stroke="var(--creme)" stroke-width="2"/>`;
+  const mira=svg.querySelector('.mira'),bola=svg.querySelector('circle');let at=a.length-1;
+  const vai=k=>{at=Math.max(0,Math.min(a.length-1,k));const x=a[at],px=X(x);mira.setAttribute('x1',px);mira.setAttribute('x2',px);mira.setAttribute('visibility','visible');bola.setAttribute('cx',px);bola.setAttribute('cy',Y(x[m]));dica.hidden=false;dica.innerHTML=`<b>${nf.format(x[m])}</b>${dm(x.d)}`;const w=dica.offsetWidth;dica.style.left=(px+12+w>W?px-12-w:px+12)+'px'};
+  const sai=()=>{dica.hidden=true;mira.setAttribute('visibility','hidden');bola.setAttribute('cx',X(u));bola.setAttribute('cy',Y(u[m]));at=a.length-1};
+  const mv=e=>{const px=e.clientX-svg.getBoundingClientRect().left;let b=0;a.forEach((x,k)=>{if(Math.abs(X(x)-px)<Math.abs(X(a[b])-px))b=k});vai(b)};
+  svg.onpointermove=mv;svg.onpointerdown=mv;svg.onpointerleave=sai;svg.onblur=sai;
+  svg.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();vai(at+k)}};
+}
+function valor(p,k){if(k!=='t')return ehNum(p[k])?p[k]:null;const a=['l','c','e','s'].map(x=>p[x]).filter(ehNum);return ehNum(p.v)&&p.v>0&&a.length===4?a.reduce((x,y)=>x+y,0)/p.v*100:null}
+const mostra=(v,k)=>k==='t'?n1.format(v)+'%':curto(v);
+function pintaPosts(d){
+  const k=st.ord,i=inicio(),todos=d.posts.filter(p=>(!st.rede||p.rede===st.rede)),ps=todos.filter(p=>p.d>=i);
+  const com=ps.map(p=>({p,v:valor(p,k)})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v),sem=ps.filter(p=>valor(p,k)==null).sort((a,b)=>a.d<b.d?1:-1);
+  if(!ps.length){$('posts').innerHTML=`<div class="vazio"><span>${!st.ex&&st.fase!=='ok'?'Os posts ainda não abriram.':todos.length?'Nenhum post neste período.':'Nenhum post aqui ainda. Quando um post do calendário for publicado, ele entra aqui.'}</span></div>`;return}
+  const max=Math.max(...com.map(x=>x.v),0)||1,med=com.length>=3?mediana(com.map(x=>x.v)):0;
+  const info=p=>`<small>${REDES[p.rede]}, ${esc(p.tipo||'Post').toLowerCase()}, ${dm(p.d)}</small>`;
+  let h='<ul class="lista">'+com.map(({p,v})=>{const x=med>0?v/med:0,al=x>=1.5;return`<li><button data-post="${esc(p.id)}"><strong>${esc(p.t)}</strong><span class="num">${mostra(v,k)}</span>${info(p)}<small class="dir${al?' alto':''}">${al?n1.format(x)+'× o seu normal':''}</small><span class="trilho"><i class="${al?'alto':''}" style="width:${v/max*100}%"></i></span></button></li>`}).join('')
+   +sem.map(p=>`<li><button data-post="${esc(p.id)}"><strong>${esc(p.t)}</strong><span class="num">—</span>${info(p)}<small class="dir">${st.ex?'':'preencher'}</small></button></li>`).join('')+'</ul>';
+  if(k==='t')h+='<p style="margin-top:12px">Engajamento: curtidas, comentários, envios e salvamentos somados, divididos pelas visualizações.</p>';
+  const g={};com.forEach(({p,v})=>(g[p.tipo||'Post']??=[]).push(v));const gs=Object.entries(g).map(([t,a])=>[t,mediana(a),a.length]).sort((a,b)=>b[1]-a[1]);
+  if(gs.length>1){const mx=gs[0][1]||1;h+=`<div class="formatos"><h3>Qual formato rende mais</h3>${gs.map(([t,v,n])=>`<div><span>${esc(t)} (${n})</span><span class="trilho" style="grid-column:auto"><i style="width:${v/mx*100}%;background:var(--verde)"></i></span><b>${mostra(v,k)}</b></div>`).join('')}<small>${ORD[k]} de um post típico (mediana). Entre parênteses, quantos posts.</small></div>`}
+  $('posts').innerHTML=h;
+}
+function pintaRitmo(d){
+  const h=hoje(),seg0=menos(h,(data(h).getDay()+6)%7),w=[];
+  for(let i=7;i>=0;i--){const a=menos(seg0,i*7),b=menos(seg0,i*7-7);w.push([a,new Set(d.posts.filter(p=>p.d>=a&&p.d<b).map(p=>p.peca||p.id)).size])}
+  const mx=Math.max(...w.map(x=>x[1]),d.metas.semana||0,1),n=w[7][1],m=d.metas.semana;
+  if(!st.ex&&st.fase!=='ok'){$('rTit').textContent='Ritmo de posts';$('rTxt').textContent='';$('semanas').innerHTML='';return}
+  $('rTit').textContent=n?`${n} ${n>1?'posts':'post'} nesta semana`:'Nenhum post nesta semana';
+  $('rTxt').textContent=ehNum(m)&&m>0?(n>=m?`Meta de ${m} por semana batida.`:`Sua meta é ${m} por semana. ${m-n===1?'Falta 1.':`Faltam ${m-n}.`}`):'Defina em Metas quantos posts por semana cabem na sua rotina.';
+  $('semanas').innerHTML=w.map(([a,c])=>`<div><b>${c}</b><i class="${c?'':'zero'}" style="height:${c?c/mx*110:2}px"></i><span>${dm(a).replace(' ','<br>')}</span></div>`).join('');
+}
+function pintaCon(){
+  const c=real.con,q=c.quando&&!isNaN(Date.parse(c.quando))?new Date(c.quando):null;
+  if(c.ligado===true){$('cTit').textContent='Atualização automática: ligada';$('cTxt').innerHTML=`<p>Os números chegam pelo Metricool${q?`. Última leitura: ${dm(iso(q))}, ${String(q.getHours()).padStart(2,'0')}:${String(q.getMinutes()).padStart(2,'0')}`:''}.</p><p>Cada leitura fica guardada aqui, então o histórico cresce mesmo que a rede só mostre os últimos 30 dias.</p>`}
+  else if(c.espera===true){$('cTit').textContent='Atualização automática: quase lá';$('cTxt').innerHTML='<p>Seu Instagram e seu TikTok já estão ligados ao Metricool, mas os números ainda não chegaram de lá.</p><p>Se quiser começar antes, anote os seguidores de hoje por aqui.</p>'}
+  else{$('cTit').textContent='Atualização automática: desligada';$('cTxt').innerHTML='<p>Seu Instagram e seu TikTok ainda não estão conectados. Falta ligar o Metricool, o serviço que lê os números das duas redes.</p><p>Até lá, anote os números por aqui, ou mande um print das métricas na conversa com o Claude para ele preencher.</p>'}
+}
+
+/* formulários */
+let aba='numeros',etapa='',mesAt=hoje().slice(0,7),peca=null,midiaDe='';
+const ETP={ideia:'Ideia',gravar:'Falta gravar',aprovar:'Para aprovar',pronto:'Pronto',publicado:'Publicado'};
+const EST={sugerida:'Data sugerida',marcada:'Data marcada',publicada:'Publicado'};
+const SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const blob=id=>/^[\w.-]+$/.test(id||'')?'/_blob/'+id:'';
+const est=p=>EST[p.estado]?p.estado:'publicada';
+const lug=id=>real.posts.filter(p=>p.peca===id).sort((a,b)=>a.rede<b.rede?-1:1);
+const sit=k=>lug(k.id).some(no)?'publicado':ETP[k.etapa]?k.etapa:'ideia';
+const cor=t=>'c'+([...String(t)].reduce((a,c)=>a+c.charCodeAt(0),0)%4);
+const imagem=(k,t)=>blob(k?.capa)?`<img src="${blob(k.capa)}" alt="" loading="lazy">`:`<div class="num" >${esc(k?.t||t)}</div>`;
+const fundo=(k,t)=>blob(k?.capa)?'':cor(k?.t||t);
+const redes=a=>a.map(p=>REDES[p.rede]).join(' e ');
+// Um post nas duas redes, no mesmo dia, é um item só no calendário.
+function itens(ps){const m=new Map();for(const p of ps){const c=(p.peca||p.id)+'|'+p.d+'|'+est(p);m.has(c)?m.get(c).push(p):m.set(c,[p])}return[...m.values()].map(a=>({ps:a,d:a[0].d,e:est(a[0]),k:real.pecas.find(x=>x.id===a[0].peca),t:a[0].t,h:a[0].hora||''})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
+const rot=i=>i.k?`data-peca="${esc(i.k.id)}"`:`data-solto="${esc(i.ps[0].id)}"`;
+function abreAba(){const h=location.hash.slice(1);aba=['numeros','posts','calendario'].includes(h)?h:'numeros';for(const x of['numeros','posts','calendario'])$('v-'+x).hidden=x!==aba;document.querySelectorAll('.abas a').forEach(a=>a.hash==='#'+aba?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(aba==='numeros')for(const r in REDES)desenha(r)}
+addEventListener('hashchange',()=>{abreAba();scrollTo(0,0)});
+function pintaApp(){pintaCapas();pintaCal();if(peca&&$('dPeca').open)pintaPeca()}
+function pintaCapas(){
+  const ks=real.pecas,ab=st.fase==='ok',ops=[['','Todos'],...Object.entries(ETP)].filter(([e])=>!e||e===etapa||ks.some(k=>sit(k)===e));
+  $('sEtapa').innerHTML=ops.map(([e,t])=>`<button aria-pressed="${e===etapa}" data-e="${e}">${t} ${e?ks.filter(k=>sit(k)===e).length:ks.length}</button>`).join('');
+  const f=ks.filter(k=>!etapa||sit(k)===etapa),o=['aprovar','pronto','gravar','ideia','publicado'];
+  f.sort((a,b)=>o.indexOf(sit(a))-o.indexOf(sit(b))||(prim(a)<prim(b)?-1:1));
+  $('capas').innerHTML=f.map(k=>{const e=sit(k),l=lug(k.id),d=l[0];return`<button data-peca="${esc(k.id)}"><div class="capa ${fundo(k)}">${imagem(k)}<span class="selo ${e}">${ETP[e]}</span></div><strong>${esc(k.t)}</strong><small>${esc(k.tipo)}${d?`, ${dm(d.d)}${est(d)==='sugerida'?' (sugestão)':''}`:', sem data'}</small></button>`}).join('')||`<div class="vazio" style="grid-column:1/-1"><span>${ab?'Nada guardado aqui ainda.':'Os posts ainda não abriram.'}</span></div>`;
+}
+const prim=k=>lug(k.id)[0]?.d||'9999';
+function pintaCal(){
+  const h=hoje(),fut=itens(real.posts.filter(p=>!no(p))),px=fut[0];
+  if(!px)$('prox').innerHTML=`<div style="grid-column:1/-1"><h1>${st.fase==='ok'?'Nenhum post marcado':'Calendário'}</h1><p>${st.fase==='ok'?'Toque num dia do calendário ou abra um post para marcar a data.':''}</p></div>`;
+  else{const at=px.d<h,q=px.d===h?'Hoje':px.d===menos(h,-1)?'Amanhã':SEM[data(px.d).getDay()][0].toUpperCase()+SEM[data(px.d).getDay()].slice(1);
+    $('prox').innerHTML=`<div class="capa ${fundo(px.k,px.t)}">${imagem(px.k,px.t)}</div><div><h1>${at?'Já publicou':'Próximo'}: ${esc(px.k?.t||px.t)}${at?'?':''}</h1><p>${q}, ${dm(px.d)}${px.h?', '+esc(px.h):''}. ${redes(px.ps)}. ${EST[px.e]}.</p><div class="acoes"><button class="forte" ${rot(px)}>Abrir post</button>${at||px.d===h?`<button data-feito="${esc(px.ps.map(p=>p.id).join(' '))}">Já publiquei</button>`:''}</div></div>`}
+  const[a,m]=mesAt.split('-').map(Number),n=new Date(a,m,0).getDate(),ini=new Date(a,m-1,1).getDay(),nm=new Date(a,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  $('mTit').textContent=nm[0].toUpperCase()+nm.slice(1);
+  const mi=itens(real.posts.filter(p=>p.d.startsWith(mesAt)));
+  let g=['D','S','T','Q','Q','S','S'].map(x=>`<b>${x}</b>`).join('')+'<div class="dia fora"></div>'.repeat(ini);
+  for(let i=1;i<=n;i++){const d=mesAt+'-'+String(i).padStart(2,'0'),x=mi.filter(y=>y.d===d);
+    g+=`<div class="dia${d===h?' hj':''}"><span>${i}</span>${x.map(y=>`<button ${rot(y)} aria-label="${esc(y.k?.t||y.t)}, ${EST[y.e]}"><div class="mini ${y.e} ${fundo(y.k,y.t)}">${imagem(y.k,y.t)}</div></button>`).join('')}${!x.length&&d>=h?`<button class="mais" data-dia="${d}" aria-label="Marcar post em ${dm(d)}"></button>`:''}</div>`}
+  $('grade').innerHTML=g;
+  $('agenda').innerHTML=mi.map(y=>`<li><button ${rot(y)}><span class="num">${+y.d.slice(8)}<small>${SEM[data(y.d).getDay()].slice(0,3)}</small></span><span><strong>${esc(y.k?.t||y.t)}</strong><small>${esc(y.k?.tipo||y.ps[0].tipo||'Post')}, ${redes(y.ps)}${y.h?', '+esc(y.h):''}</small> <i class="chip ${y.e}" style="font-style:normal">${EST[y.e]}</i></span></button></li>`).join('');
+  $('agenda').hidden=!mi.length;
+}
+let versao=0;const versoes=k=>[{nome:k.versao||'Principal',id:k.video},...(k.extras||[])].filter(x=>blob(x?.id));
+function abrePeca(id){peca=id;midiaDe='';$('kMidia').innerHTML='';if(!real.pecas.some(k=>k.id===id))return;if(!$('dPeca').open)$('dPeca').showModal();$('dPeca').scrollTop=0;pintaPeca()}
+function pintaPeca(){
+  const k=real.pecas.find(x=>x.id===peca);if(!k){$('dPeca').close();return}
+  $('kTit').textContent=k.t;
+  const im=(k.imagens||[]).filter(blob),chave=JSON.stringify([k.video,k.capa,im,k.extras]);
+  // Só refaz a mídia quando ela muda, para não parar o vídeo no meio.
+  if(chave!==midiaDe){midiaDe=chave;versao=0;const vs=versoes(k);$('kMidia').innerHTML=blob(k.video)?`${vs.length>1?`<div class="seg" role="group" aria-label="Versão" style="margin-bottom:10px">${vs.map((x,i)=>`<button data-versao="${i}" aria-pressed="${!i}">${esc(x.nome)}</button>`).join('')}</div>`:''}<video controls playsinline preload="none" src="${blob(k.video)}" ${blob(k.capa)?`poster="${blob(k.capa)}"`:''}></video><div class="sob"><button data-baixa="video">Baixar vídeo</button>${blob(k.capa)?'<button data-baixa="capa">Baixar capa</button>':''}</div>`
+    :im.length?`<div class="rolo" tabindex="0" aria-label="Páginas do carrossel">${im.map((x,i)=>`<img src="${blob(x)}" alt="Página ${i+1} de ${im.length}">`).join('')}</div><div class="setas"><button data-vira="-1" aria-label="Página anterior">‹</button><span id="kPag">1 de ${im.length}</span><button data-vira="1" aria-label="Próxima página">›</button></div><div class="sob"><button data-baixa="imagens">Baixar ${im.length>1?`as ${im.length} imagens`:'imagem'}</button></div>`
+    :`<div class="capa ${fundo(k)}">${imagem(k)}</div>`;
+    const ro=$('kMidia').querySelector('.rolo');if(ro){ro.onscroll=()=>{$('kPag').textContent=`${Math.round(ro.scrollLeft/ro.clientWidth)+1} de ${im.length}`};ro.onkeydown=e=>{const v={ArrowLeft:-1,ArrowRight:1}[e.key];if(v){e.preventDefault();ro.scrollBy({left:v*ro.clientWidth,behavior:'smooth'})}}}}
+  const l=lug(k.id),e=sit(k),tx=(n,t,q)=>t?`<section><h3>${n}</h3><div class="texto">${esc(t)}</div><div class="sob"><button data-copia="${q}">Copiar texto</button></div></section>`:'';
+  $('kInfo').innerHTML=`<section><span class="chip ${e==='publicado'?'publicada':''}">${ETP[e]}</span> ${esc(k.tipo)}${k.dur?', '+esc(k.dur):''}<div class="sob">${e==='aprovar'?'<button class="forte" data-aprova>Aprovar</button>':''}<button data-edita>Editar</button></div></section>
+   <section><h3>Quando postar</h3>${l.map(p=>`<div class="linha"><b>${REDES[p.rede]}</b>: ${SEM[data(p.d).getDay()]}, ${dm(p.d)}${p.hora?', '+esc(p.hora):''} <span class="chip ${est(p)}">${EST[est(p)]}</span><div class="sob">${est(p)==='sugerida'?`<button data-confirma="${esc(p.id)}">Confirmar data</button>`:''}${no(p)?`<button data-numeros="${esc(p.id)}">Números deste post</button>`:`<button data-feito="${esc(p.id)}">Já publiquei</button>`}</div></div>`).join('')||'<p>Sem data ainda.</p>'}${l.length<2||l.some(p=>!no(p))?`<div class="sob"><button data-marca>${l.some(p=>!no(p))?'Mudar data':'Marcar data'}</button></div>`:''}</section>
+   ${tx('Texto do Instagram',k.ig,'ig')}${tx('Texto do TikTok',k.tt,'tt')}${k.ig||k.tt?'':'<section><h3>Texto do post</h3><p>Ainda não foi escrito. Peça na conversa com o Claude.</p></section>'}${k.notas?`<section><h3>Anotações</h3><div class="texto">${esc(k.notas)}</div></section>`:''}`;
+}
+let tT;function avisa(t,desfaz){const e=$('toast');([...document.querySelectorAll('dialog[open]')].pop()||document.body).append(e);e.hidden=false;e.firstElementChild.textContent=t;const b=e.lastElementChild;b.hidden=!desfaz;b.onclick=()=>{e.hidden=true;desfaz()};clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,desfaz?9000:3500)}
+const pronto=()=>{if(st.ex){st.ex=false;pinta()}if(st.db&&st.fase==='ok')return true;avisa('Ainda não consigo salvar: os dados não abriram.');return false};
+const poe=(i,v)=>$(i).value=ehNum(v)?nf.format(v):'';
+const falha=(i,t)=>{$(i).textContent=t;$(i).hidden=!t};
+const pega=(ids,err)=>{const o={};for(const[k,i]of Object.entries(ids)){const v=ler($(i).value);if(Number.isNaN(v)){falha(err,`Não entendi "${$(i).value}". Escreva como 1234, 1.234 ou 12,3 mil.`);$(i).focus();return null}o[k]=v}return o};
+function preencheDia(){const x=real.dias[$('nRede').value].find(x=>x.d===$('nDia').value);poe('nF',x?.f);poe('nV',x?.v);poe('nP',x?.p);ajuda()}
+function ajuda(){$('nAjuda').textContent=$('nRede').value==='ig'?'No Instagram: Painel profissional, com o período em 30 dias. Só os seguidores já bastam para começar.':'No TikTok: TikTok Studio, Análises, com o período em 28 dias. Só os seguidores já bastam para começar.'}
+function abreNum(r,d){if(!pronto())return;falha('nErro','');$('nRede').value=r||'ig';$('nDia').value=d||hoje();$('nDia').max=hoje();preencheDia();$('dNum').showModal()}
+$('nRede').onchange=$('nDia').onchange=()=>{if(!$('nF').value&&!$('nV').value&&!$('nP').value||real.dias[$('nRede').value].some(x=>x.d===$('nDia').value))preencheDia();else ajuda()};
+async function gravaDia(r,d,o){const ref=st.db.doc(`meses/${r}_${d.slice(0,7)}`),s=await ref.get(),dia={[d.slice(8)]:o};if(s.exists)await ref.update({dias:dia});else await ref.set({rede:r,mes:d.slice(0,7),dias:dia})}
+let ocupado=false;
+async function salva(err,dlg,fn,ok){if(ocupado)return;ocupado=true;try{await fn();$(dlg).close();avisa(ok)}catch(e){falha(err,'Não salvou. Confira a internet e tente de novo: o que você escreveu continua aqui.')}finally{ocupado=false}}
+$('fNum').onsubmit=e=>{e.preventDefault();falha('nErro','');const o=pega({f:'nF',v:'nV',p:'nP'},'nErro');if(!o)return;const r=$('nRede').value,d=$('nDia').value;
+  if(!valida(d)||d>hoje())return falha('nErro','Escolha um dia até hoje.');
+  if(o.f==null&&o.v==null&&o.p==null&&!real.dias[r].some(x=>x.d===d))return falha('nErro','Escreva pelo menos os seguidores.');
+  salva('nErro','dNum',()=>gravaDia(r,d,{...o,fonte:'manual'}),'Números salvos.')};
+function abrePost(p){if(!pronto())return;editando=p?.id||null;falha('pErro','');$('tPost').textContent=p?'Editar post':'Adicionar post';$('pT').value=p?.t||'';$('pRede').value=p?.rede||'ig';$('pTipo').value=p?.tipo||'Vídeo';if(!$('pTipo').value)$('pTipo').value='Vídeo';$('pDia').value=p?.d||hoje();for(const[k,i]of Object.entries(IDP))poe(i,p?.[k]);$('pApaga').hidden=!p;$('dPost').showModal()}
+const IDP={v:'pV',l:'pL',c:'pC',e:'pE',s:'pS'};
+$('fPost').onsubmit=e=>{e.preventDefault();falha('pErro','');const t=$('pT').value.trim(),d=$('pDia').value;if(!t)return falha('pErro','Dê um nome ao post.');if(!valida(d)||d>hoje())return falha('pErro','Escolha um dia até hoje.');const o=pega(IDP,'pErro');if(!o)return;
+  const ref=editando?st.db.doc('posts/'+editando):st.db.collection('posts').doc(),b={t,rede:$('pRede').value,tipo:$('pTipo').value,d,...o};
+  salva('pErro','dPost',()=>editando?ref.update(b):ref.set(b),'Post salvo.')};
+$('pApaga').onclick=()=>{const p=real.posts.find(x=>x.id===editando);if(!p)return;const{id,...b}=p;salva('pErro','dPost',()=>st.db.doc('posts/'+id).delete(),'Post apagado.').then(()=>{if(!$('dPost').open)avisa('Post apagado.',()=>st.db.doc('posts/'+id).set(b).catch(()=>avisa('Não consegui desfazer.')))})};
+$('fMeta').onsubmit=e=>{e.preventDefault();falha('mErro','');const o=pega({ig:'mI',tt:'mT',semana:'mS'},'mErro');if(o)salva('mErro','dMeta',()=>st.db.doc('config/metas').set(o),'Metas salvas.')};
+$('bNum').onclick=()=>abreNum();$('bPost').onclick=()=>abrePost();
+$('bMeta').onclick=()=>{if(!pronto())return;falha('mErro','');poe('mI',real.metas.ig);poe('mT',real.metas.tt);poe('mS',real.metas.semana);$('dMeta').showModal()};
+$('bEx').onclick=()=>{exemplo??=fazExemplo();st.ex=true;pinta()};$('sairEx').onclick=()=>{st.ex=false;pinta()};
+document.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('redes').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.novo)abreNum(b.dataset.novo);if(b.dataset.dia)abreNum(...b.dataset.dia.split('|'))};
+$('posts').onclick=e=>{const b=e.target.closest('[data-post]');if(b&&!st.ex)abrePost(real.posts.find(p=>p.id===b.dataset.post))};
+$('fOrd').innerHTML=Object.entries(ORD).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');$('fOrd').value=st.ord;
+$('fOrd').onchange=e=>{st.ord=e.target.value;lembra();pinta()};$('fRede').onchange=e=>{st.rede=e.target.value;pinta()};
+
+/* biblioteca e calendário */
+const faz=async(fn,ok,desfaz)=>{if(!pronto())return;try{await fn();avisa(ok,desfaz&&(()=>desfaz().catch(()=>avisa('Não consegui desfazer.'))))}catch{avisa('Não salvou. Confira a internet e tente de novo.')}};
+const muda=(id,b)=>st.db.doc('posts/'+id).update(b);
+function publica(ids){const v=real.posts.filter(p=>ids.includes(p.id)).map(p=>[p.id,{estado:p.estado,d:p.d}]);faz(async()=>{for(const[i,b]of v)await muda(i,{estado:'publicada',d:b.d>hoje()?hoje():b.d})},'Marcado como publicado.',async()=>{for(const[i,b]of v)await muda(i,b)})}
+async function copia(t){try{await navigator.clipboard.writeText(t);avisa('Texto copiado.')}catch{avisa('Não copiou. Selecione o texto e copie com o dedo.')}}
+const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','video/webm':'webm','video/mp4':'mp4'};
+let baixando=false;
+async function baixa(q,b){
+  if(baixando)return;const k=real.pecas.find(x=>x.id===peca),ids=q==='imagens'?k.imagens.filter(blob):[q==='video'?versoes(k)[versao].id:k[q]],t=b.textContent;baixando=true;b.textContent='Preparando…';
+  try{const dl=await(window.claude?.use?.('downloads')??null);if(!dl)throw{code:'host_unavailable'};
+    for(const[i,id]of ids.entries()){const r=await fetch(blob(id));if(!r.ok)throw 0;const x=await r.blob();await dl.save({filename:`${k.id}${q==='video'?(versao?'-versao-'+(versao+1):''):q==='capa'?'-capa':'-'+(i+1)}.${EXT[x.type]||(q==='video'?'mp4':'jpg')}`,data:x})}
+    avisa('Salvo.')}
+  catch(e){if(e?.code!=='declined')avisa(e?.code==='host_unavailable'?'Este aplicativo não salva arquivos. Abra o painel no navegador, em claude.ai.':'Não consegui baixar. Tente de novo ou peça o arquivo na conversa.')}
+  finally{baixando=false;b.textContent=t}
+}
+function abreData(id,d){if(!pronto())return;const ks=real.pecas.filter(k=>k.id===id||lug(k.id).filter(no).length<2).sort((a,b)=>a.t<b.t?-1:1);if(!ks.length)return avisa('Guarde um post primeiro, na aba Posts.');
+  falha('xErro','');$('xPeca').innerHTML=ks.map(k=>`<option value="${esc(k.id)}">${esc(k.t)}</option>`).join('');$('xPeca').value=id||(ks.find(k=>!lug(k.id).length&&k.etapa==='pronto')||ks.find(k=>!lug(k.id).length)||ks[0]).id;encheData();if(d)$('xDia').value=d;$('dData').showModal()}
+function encheData(){const l=lug($('xPeca').value),k=real.pecas.find(x=>x.id===$('xPeca').value),a=l.find(p=>!no(p));for(const[r,i]of[['ig','xIg'],['tt','xTt']]){const p=l.find(p=>p.rede===r);$(i).checked=p?true:!l.length&&(r==='ig'||k?.tipo==='Vídeo');$(i).disabled=!!p&&no(p)}$('xDia').value=a?.d||hoje();$('xHora').value=a?.hora||''}
+$('xPeca').onchange=()=>{const d=$('xDia').value;encheData();if(!lug($('xPeca').value).some(p=>!no(p)))$('xDia').value=d};
+$('fData').onsubmit=e=>{e.preventDefault();falha('xErro','');const id=$('xPeca').value,k=real.pecas.find(x=>x.id===id),d=$('xDia').value,hora=$('xHora').value.trim(),l=lug(id);if(!valida(d))return falha('xErro','Escolha o dia.');
+  salva('xErro','dData',async()=>{for(const[r,i]of[['ig','xIg'],['tt','xTt']]){const p=l.find(p=>p.rede===r);if(p&&no(p))continue;if($(i).checked){const b={d,hora,estado:'marcada'};p?await muda(p.id,b):await st.db.doc(`posts/${id}-${r}`).set({...b,t:k.t,tipo:k.tipo,rede:r,peca:id,v:null,l:null,c:null,e:null,s:null})}else if(p)await st.db.doc('posts/'+p.id).delete()}mesAt=d.slice(0,7);pintaCal()},'Data salva.')};
+$('yEtapa').innerHTML=Object.entries(ETP).filter(([k])=>k!=='publicado').map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+let ficha=null;
+function abreFicha(id){if(!pronto())return;const k=real.pecas.find(x=>x.id===id);ficha=k?.id||null;falha('yErro','');$('tFicha').textContent=k?'Editar post':'Guardar um post';$('yT').value=k?.t||'';$('yTipo').value=k?.tipo||'Vídeo';$('yEtapa').value=k?.etapa||'pronto';$('yArq').value='';$('yIg').value=k?.ig||'';$('yTt').value=k?.tt||'';$('yN').value=k?.notas||'';$('yApaga').hidden=!k;$('dFicha').showModal()}
+$('fFicha').onsubmit=e=>{e.preventDefault();falha('yErro','');const t=$('yT').value.trim();if(!t)return falha('yErro','Dê um nome ao post.');
+  const fs=[...$('yArq').files],gr=fs.find(f=>f.size>32*1048576);if(gr)return falha('yErro',`"${gr.name}" passa de 32 MB. Mande na conversa com o Claude.`);
+  const b={t,tipo:$('yTipo').value,etapa:$('yEtapa').value,ig:$('yIg').value.trim(),tt:$('yTt').value.trim(),notas:$('yN').value.trim()},bt=$('fFicha').querySelector('[type=submit]');bt.textContent=fs.length?'Enviando…':'Salvar';
+  salva('yErro','dFicha',async()=>{
+    if(fs.length){const as=await(window.claude?.use?.('assets')??null);if(!as)throw 0;const im=[];for(const f of fs){const u=await as.upload(f);if(f.type.startsWith('video/'))b.video=u.id;else im.push(u.id)}if(im.length){b.capa=im[0];if(b.tipo==='Carrossel'||im.length>1||b.tipo==='Foto')b.imagens=im}}
+    if(ficha){await st.db.doc('pecas/'+ficha).update(b);for(const p of lug(ficha))if(p.t!==t||p.tipo!==b.tipo)await muda(p.id,{t,tipo:b.tipo})}else await st.db.collection('pecas').doc().set({...b,criado:hoje()})
+  },'Post guardado.').finally(()=>bt.textContent='Salvar')};
+$('yApaga').onclick=()=>{const k=real.pecas.find(x=>x.id===ficha);if(!k)return;const{id,...b}=k,l=lug(id).filter(p=>!no(p));$('dFicha').close();$('dPeca').close();
+  faz(async()=>{for(const p of l)await st.db.doc('posts/'+p.id).delete();await st.db.doc('pecas/'+id).delete()},'Post apagado.',async()=>{await st.db.doc('pecas/'+id).set(b);for(const{id:i,...p}of l)await st.db.doc('posts/'+i).set(p)})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset,k=real.pecas.find(k=>k.id===peca);
+  if(x.peca)abrePeca(x.peca);
+  else if(x.solto){const p=real.posts.find(p=>p.id===x.solto);if(p)abrePost(p)}
+  else if(x.feito)publica(x.feito.split(' '));
+  else if(x.confirma)faz(()=>muda(x.confirma,{estado:'marcada'}),'Data confirmada.',()=>muda(x.confirma,{estado:'sugerida'}));
+  else if(x.numeros)abrePost(real.posts.find(p=>p.id===x.numeros));
+  else if('marca'in x)abreData(peca);
+  else if('edita'in x)abreFicha(peca);
+  else if('aprova'in x){const id=peca;faz(()=>st.db.doc('pecas/'+id).update({etapa:'pronto'}),'Post aprovado.',()=>st.db.doc('pecas/'+id).update({etapa:'aprovar'}))}
+  else if(x.copia)copia(k[x.copia]);
+  else if(x.baixa)baixa(x.baixa,b);
+  else if(x.versao){versao=+x.versao;const v=$('kMidia').querySelector('video');v.pause();v.src=blob(versoes(k)[versao].id);b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b))}
+  else if(x.vira){const r=$('kMidia').querySelector('.rolo');r.scrollBy({left:x.vira*r.clientWidth,behavior:'smooth'})}
+  else if(x.dia&&b.closest('#grade'))abreData(null,x.dia);
+  else if('e'in x&&b.closest('#sEtapa')){etapa=x.e;pintaCapas()}});
+$('dPeca').onclose=()=>{$('kMidia').querySelector('video')?.pause();$('kMidia').innerHTML='';midiaDe=''};
+$('bNova').onclick=()=>abreFicha();
+const passa=n=>{const[a,m]=mesAt.split('-').map(Number);mesAt=iso(new Date(a,m-1+n,1)).slice(0,7);pintaCal()};
+$('mAnt').onclick=()=>passa(-1);$('mProx').onclick=()=>passa(1);$('mHoje').onclick=()=>{mesAt=hoje().slice(0,7);pintaCal()};
+
+/* repõe o que estava sendo digitado quando a página é atualizada */
+const hot=window.claude?.hot,DS=['dNum','dPost','dMeta','dData','dFicha'];
+hot?.snapshot?.(()=>{const d=DS.find(i=>$(i).open);return{ex:st.ex,d,editando,ficha,mesAt,c:d?[...$(d).querySelectorAll('input:not([type=file]),select,textarea')].map(x=>[x.id,x.type==='checkbox'?x.checked:x.value,x.id==='xPeca'?x.innerHTML:null]):[]}});
+const repoe=s=>{if(s?.ex)$('bEx').click();if(DS.includes(s?.d)){editando=s.editando||null;ficha=s.ficha||null;mesAt=s.mesAt||mesAt;for(const[i,v,h]of s.c){const x=$(i);if(!x)continue;if(h)x.innerHTML=h;if(x.type==='checkbox')x.checked=v;else x.value=v}$('yApaga').hidden=!ficha;$('tFicha').textContent=ficha?'Editar post':'Guardar um post';ajuda();$('pApaga').hidden=!editando;$('tPost').textContent=editando?'Editar post':'Adicionar post';$(s.d).showModal()}};
+hot?.ready?hot.ready(repoe):repoe(hot?.data);
+
+/* dados */
+pinta();abreAba();
+let lw=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;for(const r in REDES)desenha(r)}});ro.observe(document.body);
+(async()=>{
+  const db=await(window.claude?.use?.('db')??null);
+  if(!db){st.fase='fora';pinta();return}
+  st.db=db;const veio={};
+  const tm=setTimeout(()=>{st.lento=true;pinta()},10000);
+  const ouve=(nome,ref,fn)=>ref.onSnapshot(s=>{fn(s);if(!s.metadata?.fromCache)veio[nome]=1;if(veio.m&&veio.p&&veio.k&&st.fase!=='fora'){clearTimeout(tm);st.fase='ok'}pinta()},()=>{clearTimeout(tm);st.fase='fora';pinta()});
+  ouve('m',db.collection('meses').limit(1000),s=>{const o={ig:[],tt:[]};for(const x of s.docs){const b=x.data();if(!o[b.rede]||!/^\d{4}-\d\d$/.test(b.mes))continue;for(const[k,v]of Object.entries(b.dias||{})){const d=b.mes+'-'+k;if(valida(d)&&v&&[v.f,v.v,v.p].some(ehNum))o[b.rede].push({d,f:v.f,v:v.v,p:v.p})}}for(const k in o)o[k].sort((a,b)=>a.d<b.d?-1:1);real.dias=o});
+  ouve('p',db.collection('posts').limit(1000),s=>{real.posts=s.docs.map(x=>({...x.data(),id:x.id})).filter(p=>REDES[p.rede]&&typeof p.d==='string'&&valida(p.d))});
+  ouve('k',db.collection('pecas').limit(1000),s=>{real.pecas=s.docs.map(x=>({...x.data(),id:x.id})).filter(k=>typeof k.t==='string'&&k.t)});
+  ouve('c',db.collection('config'),s=>{for(const x of s.docs){if(x.id==='metas')real.metas=x.data();if(x.id==='conexao')real.con=x.data()}});
+})();
+}
+</script>
+</body>
+</html>

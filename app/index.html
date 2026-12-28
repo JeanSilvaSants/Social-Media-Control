@@ -274,7 +274,8 @@ form small{font-size:15px;color:var(--suave);font-weight:500}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const REDES={ig:'Instagram',tt:'TikTok'};
-const MET={f:'Seguidores',v:'Visualizações',p:'Visitas ao perfil'};
+const MET={f:'Seguidores',vdia:'Visualizações por dia',alcance:'Alcance por dia',v:'Visualizações',p:'Visitas ao perfil'};
+const SOMA=['v','p']; // anotados como soma do período; os outros são o valor do dia
 const ORD={v:'Visualizações',e:'Envios',s:'Salvamentos',l:'Curtidas',c:'Comentários',t:'Engajamento'};
 const PER=[[7,'7 dias'],[30,'30 dias'],[90,'90 dias'],[0,'Tudo']];
 const ehNum=x=>typeof x==='number'&&isFinite(x);
@@ -322,7 +323,7 @@ function seg(id,ops,val,fn){$(id).innerHTML=ops.map(([k,t])=>`<button aria-press
 function pinta(){
   const d=D();
   $('aviso').hidden=!st.ex;$('bEx').hidden=st.ex;
-  seg('sPer',PER,st.per,k=>st.per=+k);seg('sMet',Object.entries({...MET,p:'Visitas'}),st.met,k=>st.met=k);
+  seg('sPer',PER,st.per,k=>st.per=+k);seg('sMet',Object.entries({...MET,v:'Visualizações no mês',p:'Visitas'}),st.met,k=>st.met=k);
   manchete();
   $('redes').innerHTML=Object.keys(REDES).map(cartao).join('');
   for(const r in REDES)desenha(r);
@@ -341,7 +342,7 @@ function manchete(){
   $('manchete').textContent=h;$('sub').textContent=s;
 }
 function cartao(r){
-  const v=variacao(r,'f'),meta=D().metas[r],dias=D().dias[r];
+  const v=variacao(r,'f'),meta=D().metas[r],dias=D().dias[r].filter(x=>[x.f,x.v,x.p].some(ehNum));
   const topo=v?`<div class="topo"><div class="num">${nf.format(v.fim.f)}</div><div><b>${v.dif==null?'primeiro registro':sinal(v.dif)+' '+quando(v.base)}</b><span>seguidores em ${dm(v.fim.d)}</span></div></div>`:`<div class="topo"><div class="num">—</div><div><b>${st.ex||st.fase==='ok'?'sem número ainda':st.fase==='fora'?'não abriu':'carregando'}</b><span>seguidores</span></div></div>`;
   let m='';if(ehNum(meta)&&meta>0){const pc=v?Math.min(100,v.fim.f/meta*100):0;m=`<div class="meta"><span>${v&&v.fim.f>=meta?'Meta batida: ':v?`Faltam ${nf.format(meta-v.fim.f)} para a meta de `:'Meta: '}${nf.format(meta)}</span><div><i style="width:${pc}%"></i></div></div>`}
   const q=['v','p'].map(k=>{const x=variacao(r,k);return`<div><div class="num">${x?curto(x.fim[k]):'—'}</div><span>${MET[k].toLowerCase()} em ${r==='ig'?30:28} dias${x&&x.dif!=null?`<br>${sinal(x.dif)} ${quando(x.base)}`:''}</span></div>`}).join('');
@@ -350,7 +351,7 @@ function cartao(r){
 }
 function desenha(r){
   const el=$('g-'+r),m=st.met,i=inicio(),a=D().dias[r].filter(x=>ehNum(x[m])&&x.d>=i);
-  const tit=MET[m]+(m==='f'?'':` (soma de ${r==='ig'?30:28} dias)`);
+  const tit=MET[m]+(!SOMA.includes(m)?'':` (soma de ${r==='ig'?30:28} dias)`);
   if(!a.length){const tem=D().dias[r].some(x=>ehNum(x[m]));el.innerHTML=`<h3>${tit}</h3><div class="vazio"><span>${tem?'Nada anotado neste período.':'A curva aparece aqui depois do primeiro registro.'}</span>${st.ex?'':`<button data-novo="${r}">Anotar ${REDES[r]}</button>`}</div>`;return}
   el.innerHTML=`<h3>${tit}</h3><svg tabindex="0" role="img" aria-label="${tit} no ${REDES[r]}: de ${nf.format(a[0][m])} em ${dm(a[0].d)} a ${nf.format(a[a.length-1][m])} em ${dm(a[a.length-1].d)}"></svg><div class="dica" hidden></div>`;
   const svg=el.querySelector('svg'),dica=el.querySelector('.dica'),W=svg.clientWidth,H=210,cor=r==='ig'?'var(--cereja)':'var(--verde)';
@@ -560,7 +561,7 @@ let lw=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerW
   st.db=db;const veio={};
   const tm=setTimeout(()=>{st.lento=true;pinta()},10000);
   const ouve=(nome,ref,fn)=>ref.onSnapshot(s=>{fn(s);if(!s.metadata?.fromCache)veio[nome]=1;if(veio.m&&veio.p&&veio.k&&st.fase!=='fora'){clearTimeout(tm);st.fase='ok'}pinta()},()=>{clearTimeout(tm);st.fase='fora';pinta()});
-  ouve('m',db.collection('meses').limit(1000),s=>{const o={ig:[],tt:[]};for(const x of s.docs){const b=x.data();if(!o[b.rede]||!/^\d{4}-\d\d$/.test(b.mes))continue;for(const[k,v]of Object.entries(b.dias||{})){const d=b.mes+'-'+k;if(valida(d)&&v&&[v.f,v.v,v.p].some(ehNum))o[b.rede].push({d,f:v.f,v:v.v,p:v.p})}}for(const k in o)o[k].sort((a,b)=>a.d<b.d?-1:1);real.dias=o});
+  ouve('m',db.collection('meses').limit(1000),s=>{const o={ig:[],tt:[]};for(const x of s.docs){const b=x.data();if(!o[b.rede]||!/^\d{4}-\d\d$/.test(b.mes))continue;for(const[k,v]of Object.entries(b.dias||{})){const d=b.mes+'-'+k;if(valida(d)&&v&&Object.keys(MET).some(m=>ehNum(v[m])))o[b.rede].push({d,...Object.fromEntries(Object.keys(MET).map(m=>[m,v[m]]))})}}for(const k in o)o[k].sort((a,b)=>a.d<b.d?-1:1);real.dias=o});
   ouve('p',db.collection('posts').limit(1000),s=>{real.posts=s.docs.map(x=>({...x.data(),id:x.id})).filter(p=>REDES[p.rede]&&typeof p.d==='string'&&valida(p.d))});
   ouve('k',db.collection('pecas').limit(1000),s=>{real.pecas=s.docs.map(x=>({...x.data(),id:x.id})).filter(k=>typeof k.t==='string'&&k.t)});
   ouve('c',db.collection('config'),s=>{for(const x of s.docs){if(x.id==='metas')real.metas=x.data();if(x.id==='conexao')real.con=x.data()}});

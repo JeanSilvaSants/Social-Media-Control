@@ -7,3 +7,5 @@
 # Chaves e senhas
 .env
 .env.*
+
+.vercel/

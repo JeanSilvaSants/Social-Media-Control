@@ -30,6 +30,7 @@ Para funcionar em outro lugar, seria preciso trocar estas partes do Claude por o
 
 - `app/index.html`: o app inteiro (página, visual e código).
 - `app/img/`: os pôsteres do topo da página.
+- `vercel.json`: diz ao Vercel para publicar só a pasta `app`.
 - `textos/`: os textos prontos para Instagram e TikTok.
 
 ## O que fica de fora

@@ -192,6 +192,9 @@ form small{font-size:15px;color:var(--suave);font-weight:500}
 .leitura{padding:4px 18px 18px;overflow-wrap:anywhere}
 .leitura h3{font-size:25px;margin:24px 0 8px}.leitura h4{font-size:18px;margin:18px 0 4px}
 .leitura p,.leitura li{max-width:68ch}.leitura p+p{margin-top:10px}.leitura ul,.leitura ol{margin:8px 0;padding-left:1.3em}.leitura li{margin:6px 0}.leitura a{color:var(--cereja)}
+.leitura table{margin:12px 0;font-size:16px;border:2px solid var(--tinta);background:#fff}
+.leitura th,.leitura td,.leitura td:first-child{text-align:left;vertical-align:top;white-space:normal;padding:9px 10px 7px}.leitura th{background:var(--linha)}.leitura td:first-child{font-weight:700}
+@media(max-width:700px){.leitura thead{display:none}.leitura tr,.leitura td{display:block}.leitura tr+tr{border-top:2px solid var(--tinta)}.leitura td{border:0;padding:2px 11px 5px}.leitura td:first-child{padding-top:10px;font-size:18px}.leitura td:last-child{padding-bottom:10px}.leitura td+td::before{content:attr(data-n) ": ";font-weight:700}}
 #dPesq{width:min(860px,calc(100vw - 16px));max-height:calc(100dvh - 16px)}
 #dPesq>header{position:sticky;top:0;z-index:2;background:var(--rosa);border-bottom:3px solid var(--tinta);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px 18px}
 #dPesq>header h2{all:unset;font:400 25px/1.1 "Abril Fatface",Georgia,serif;overflow-wrap:anywhere}#dPesq>header button{flex:none}
@@ -623,17 +626,29 @@ function pintaVer(){
   <div class="faixa"><div class="dentro redes">${c('Google','ig',ver.google)}${c('YouTube','tt',ver.youtube)}</div><div class="dentro fora"><h3>Ver os vídeos e as conversas</h3><div class="sob">${linksFora(ver.tema)}</div></div></div>`;
 }
 function textoVer(v){const p=(n,o)=>[['Perguntas no '+n,o.perg],['Outras buscas no '+n,o.outros]].filter(x=>x[1].length).map(([t,a])=>`## ${t}\n\n${a.map(x=>'- '+x).join('\n')}`);return[`O que os brasileiros digitavam em ${dm(v.d)} sobre "${v.tema}".`,...p('Google',v.google),...p('YouTube',v.youtube)].join('\n\n')}
-// Texto com marcações simples (## título, - lista, 1. lista, **negrito**, [nome](link)) para HTML seguro.
-const solto=t=>esc(t).replace(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-function rico(t){let h='',l='';const fecha=()=>{if(l){h+=`</${l}>`;l=''}};
+// Texto com marcações simples (## título, listas, tabela com |, **negrito**, *itálico*, [nome](link)) para HTML seguro.
+const solto=t=>esc(t).replace(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*([^*\s](?:[^*]*[^*\s])?)\*/g,'<i>$1</i>');
+const celas=x=>x.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+const risco=x=>/^\s*\|?\s*:?-{3,}[-:|\s]*$/.test(x);
+function rico(t){let h='',l='',cab=null;const fecha=()=>{if(l){h+=`</${l}>`;l=''}if(cab){h+='</tbody></table>';cab=null}};
   for(const x of String(t||'').split(/\r?\n/)){let m;
-    if(!x.trim())continue;
+    if(!x.trim()){if(cab)fecha();continue}
+    if(/^\s*\|.*\|\s*$/.test(x)){if(risco(x))continue;const c=celas(x);
+      if(!cab){fecha();cab=c;h+=`<table><thead><tr>${c.map(y=>`<th>${solto(y)}</th>`).join('')}</tr></thead><tbody>`}
+      else h+=`<tr>${c.map((y,i)=>`<td data-n="${esc(cab[i])}">${solto(y)}</td>`).join('')}</tr>`;continue}
+    if(cab)fecha();
     if(m=x.match(/^\s*(#{1,6})\s+(.*)/)){fecha();const n=m[1].length<3?3:4;h+=`<h${n}>${solto(m[2])}</h${n}>`}
     else if(m=x.match(/^\s*(?:([-*•])|(\d+)[.)])\s+(.*)/)){const q=m[1]?'ul':'ol';if(l!==q){fecha();l=q;h+=q==='ol'?`<ol start="${m[2]}">`:'<ul>'}h+=`<li>${solto(m[3])}</li>`}
     else{fecha();h+=`<p>${solto(x)}</p>`}}
   fecha();return h}
 // Para mensagem: título e negrito viram *assim*, que o WhatsApp entende.
-const simples=t=>String(t||'').replace(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g,'$1: $2').replace(/\*\*(.+?)\*\*/g,'*$1*').replace(/^[ \t]*#{1,6}[ \t]+(.*)$/gm,(_,x)=>'*'+x.replace(/\*/g,'')+'*');
+const simples=t=>{let cab=null;return String(t||'').split(/\r?\n/).map(x=>{
+    if(!/^\s*\|.*\|\s*$/.test(x)){cab=null;return x}
+    if(risco(x))return null;const c=celas(x);if(!cab){cab=c;return null}
+    return'- '+c.map((y,i)=>i?`${cab[i]}: ${y}`:`**${y}**`).join('\n  ')}).filter(x=>x!==null).join('\n')
+  .replace(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g,'$1: $2')
+  .replace(/(^|[^*])\*([^*\s](?:[^*\n]*[^*\s])?)\*(?!\*)/gm,'$1_$2_').replace(/\*\*(.+?)\*\*/g,'*$1*')
+  .replace(/^[ \t]*#{1,6}[ \t]+(.*)$/gm,(_,x)=>'*'+x.replace(/\*/g,'')+'*').replace(/\n{3,}/g,'\n\n')};
 const paraMandar=q=>{const p=q==='ver'?{t:'Buscas: '+ver.tema,texto:textoVer(ver)}:real.pesq.find(x=>x.id===pesq);return{t:p.t,texto:`*${p.t}*\n\n${simples(p.texto)}`}};
 async function manda(q){const p=paraMandar(q);try{await navigator.share({title:p.t,text:p.texto})}catch(e){if(e?.name!=='AbortError')copia(p.texto)}}
 function pintaPesq(){

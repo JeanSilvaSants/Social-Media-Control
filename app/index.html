@@ -180,12 +180,27 @@ form small{font-size:15px;color:var(--suave);font-weight:500}
 .pe{display:flex;flex-wrap:wrap;gap:10px}
 .toast{position:fixed;left:50%;translate:-50% 0;bottom:18px;background:var(--tinta);color:var(--creme);padding:8px 16px;display:flex;align-items:center;gap:14px;z-index:9;max-width:calc(100vw - 24px)}
 .toast button{color:var(--rosa)}
-@media(max-width:700px){body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}.abas{position:fixed;inset:auto 0 0;z-index:6;border-top:3px solid var(--tinta);padding-bottom:env(safe-area-inset-bottom,0px);gap:0}.abas a{flex:1;text-align:center;padding:17px 4px 12px}.toast{bottom:76px!important}.capas{grid-template-columns:1fr 1fr}.seg button{padding-inline:9px}.mural{grid-template-columns:repeat(5,1fr)}.mural img:nth-child(n+6){display:none}.liga .dentro{grid-template-columns:1fr}.liga img{display:none}}
+.busca{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-top:16px;max-width:720px;padding:0}
+.busca button{min-height:46px}
+.termos{list-style:none;margin:0;padding:0}
+.termos li+li{border-top:1px solid var(--linha)}
+.termos button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:11px 0 8px;overflow-wrap:anywhere;line-height:1.25}
+.termos button:hover{text-decoration:underline;text-underline-offset:4px}.termos button:focus-visible{outline:3px solid var(--mostarda)}
+.corpo h3{font-size:21px}
+.redes+.fora{padding-bottom:36px}.fora h3{font-size:24px}.fora .sob a,.leitura .sob a{display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--tinta);background:var(--creme);color:var(--tinta);padding:8px 16px 5px;font-weight:700;text-decoration:none}
+.fora .sob a:hover,.leitura .sob a:hover{background:#fff}
+.leitura{padding:4px 18px 18px;overflow-wrap:anywhere}
+.leitura h3{font-size:25px;margin:24px 0 8px}.leitura h4{font-size:18px;margin:18px 0 4px}
+.leitura p,.leitura li{max-width:68ch}.leitura p+p{margin-top:10px}.leitura ul,.leitura ol{margin:8px 0;padding-left:1.3em}.leitura li{margin:6px 0}.leitura a{color:var(--cereja)}
+#dPesq{width:min(860px,calc(100vw - 16px));max-height:calc(100dvh - 16px)}
+#dPesq>header{position:sticky;top:0;z-index:2;background:var(--rosa);border-bottom:3px solid var(--tinta);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px 18px}
+#dPesq>header h2{all:unset;font:400 25px/1.1 "Abril Fatface",Georgia,serif;overflow-wrap:anywhere}#dPesq>header button{flex:none}
+@media(max-width:700px){.abas a{font-size:15px}body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}.abas{position:fixed;inset:auto 0 0;z-index:6;border-top:3px solid var(--tinta);padding-bottom:env(safe-area-inset-bottom,0px);gap:0}.abas a{flex:1;text-align:center;padding:17px 4px 12px}.toast{bottom:76px!important}.capas{grid-template-columns:1fr 1fr}.seg button{padding-inline:9px}.mural{grid-template-columns:repeat(5,1fr)}.mural img:nth-child(n+6){display:none}.liga .dentro{grid-template-columns:1fr}.liga img{display:none}}
 </style>
 </head>
 <body>
 <div class="mural" aria-hidden="true"><img src="img/reuniao.webp" alt=""><img src="img/eu.webp" alt=""><img src="img/xadrez.webp" alt=""><img src="img/celular.webp" alt=""><img src="img/otimo.webp" alt=""><img src="img/folha.webp" alt=""><img src="img/boca.webp" alt=""><img src="img/semana.webp" alt=""><img src="img/fale.webp" alt=""><img src="img/enviar.webp" alt=""></div>
-<nav class="abas" aria-label="Partes do app"><a href="#numeros">Números</a><a href="#posts">Posts</a><a href="#calendario">Calendário</a></nav>
+<nav class="abas" aria-label="Partes do app"><a href="#numeros">Números</a><a href="#posts">Posts</a><a href="#calendario">Calendário</a><a href="#tendencias">Tendências</a></nav>
 <div id="v-numeros">
 <div class="aviso faixa" id="aviso" hidden><div class="dentro"><span>Números de exemplo, inventados. Não são os seus.</span><button id="sairEx">Voltar aos meus números</button></div></div>
 <section class="abre faixa"><div class="dentro">
@@ -220,6 +235,14 @@ form small{font-size:15px;color:var(--suave);font-weight:500}
 <ul class="agenda" id="agenda"></ul>
 </div></div>
 </div>
+<div id="v-tendencias" hidden>
+<section class="titulo faixa"><div class="dentro"><h2>O que as pessoas procuram</h2><p>Escreva um tema e veja o que os brasileiros digitam agora no Google e no YouTube sobre ele.</p>
+<form class="busca" id="fBusca" novalidate><label for="tTema">Tema<input id="tTema" autocomplete="off" maxlength="80" placeholder="pronúncia em inglês" enterkeyhint="search"></label><button class="forte" type="submit">Verificar</button></form>
+<p class="erro" id="tErro" role="alert" hidden></p></div></section>
+<div id="tVer" aria-live="polite"></div>
+<section class="titulo faixa"><div class="dentro"><h2>Pesquisas guardadas</h2><p>Para uma pesquisa completa, com exemplos, ganchos e ideias, copie o pedido e mande na conversa com o Claude. O resultado fica guardado aqui.</p><div class="acoes"><button class="forte" id="bPedido">Pedir pesquisa completa</button><button id="bCola">Colar um resultado</button></div></div></section>
+<section class="posts faixa"><div class="dentro" id="pesquisas"></div></section>
+</div>
 <div class="xadrez"></div>
 <footer><div class="num">@callmejeansilva</div>Real English. Real Conversations.</footer>
 
@@ -240,6 +263,23 @@ form small{font-size:15px;color:var(--suave);font-weight:500}
   <small>Pode deixar em branco o que você não souber e completar depois.</small>
   <p class="erro" id="pErro" role="alert" hidden></p>
   <div class="pe"><button class="forte" type="submit">Salvar</button><button type="button" data-fecha>Cancelar</button><button type="button" class="liso" id="pApaga" hidden>Apagar post</button></div>
+</form></dialog>
+<dialog id="dPesq" aria-labelledby="qTit"><header><h2 id="qTit"></h2><button data-fecha>Fechar</button></header><div class="leitura" id="qTexto"></div></dialog>
+<dialog id="dPedido" aria-labelledby="tPedido"><h2 id="tPedido">Pedir pesquisa completa</h2><form id="fPedido" novalidate>
+  <label for="oTema">Tema<input id="oTema" autocomplete="off" maxlength="200"></label>
+  <label for="oPub">Público<input id="oPub" autocomplete="off" maxlength="200"></label>
+  <label for="oFor">Formato principal<input id="oFor" autocomplete="off" maxlength="200"></label>
+  <label for="oObj">Objetivo<input id="oObj" autocomplete="off" maxlength="200"></label>
+  <small>O pedido vai copiado. Depois é só colar na conversa com o Claude.</small>
+  <p class="erro" id="oErro" role="alert" hidden></p>
+  <div class="pe"><button class="forte" type="submit">Copiar pedido</button><button type="button" data-fecha>Cancelar</button></div>
+</form></dialog>
+<dialog id="dCola" aria-labelledby="tCola"><h2 id="tCola">Colar um resultado</h2><form id="fCola" novalidate>
+  <label for="cNome">Nome da pesquisa<input id="cNome" autocomplete="off" maxlength="120"></label>
+  <label for="cTexto">Texto<textarea id="cTexto" rows="9"></textarea></label>
+  <label for="cLink">Link do relatório, se tiver<input id="cLink" type="url" autocomplete="off" maxlength="500"></label>
+  <p class="erro" id="cErro" role="alert" hidden></p>
+  <div class="pe"><button class="forte" type="submit">Guardar</button><button type="button" data-fecha>Cancelar</button></div>
 </form></dialog>
 <dialog id="dMeta" aria-labelledby="tMeta"><h2 id="tMeta">Metas</h2><form id="fMeta" novalidate>
   <div class="par"><label for="mI">Seguidores no Instagram<input id="mI" inputmode="decimal" autocomplete="off"></label><label for="mT">Seguidores no TikTok<input id="mT" inputmode="decimal" autocomplete="off"></label></div>
@@ -297,7 +337,7 @@ const mediana=a=>{a=[...a].sort((x,y)=>x-y);const k=a.length>>1;return a.length%
 let guard={};try{guard=JSON.parse(localStorage.painel||'{}')}catch{}
 const st={per:[7,30,90,0].includes(guard.per)?guard.per:30,met:MET[guard.met]?guard.met:'f',ord:ORD[guard.ord]?guard.ord:'v',rede:'',ex:false,fase:'abrindo',db:null,lento:false};
 const lembra=()=>{try{localStorage.painel=JSON.stringify({per:st.per,met:st.met,ord:st.ord})}catch{}};
-const real={dias:{ig:[],tt:[]},posts:[],pecas:[],metas:{},con:{}};
+const real={dias:{ig:[],tt:[]},posts:[],pecas:[],pesq:[],metas:{},con:{}};
 let exemplo=null,editando=null;
 
 function fazExemplo(){
@@ -419,9 +459,9 @@ const redes=a=>a.map(p=>REDES[p.rede]).join(' e ');
 // Um post nas duas redes, no mesmo dia, é um item só no calendário.
 function itens(ps){const m=new Map();for(const p of ps){const c=(p.peca||p.id)+'|'+p.d+'|'+est(p);m.has(c)?m.get(c).push(p):m.set(c,[p])}return[...m.values()].map(a=>({ps:a,d:a[0].d,e:est(a[0]),k:real.pecas.find(x=>x.id===a[0].peca),t:a[0].t,h:a[0].hora||''})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
 const rot=i=>i.k?`data-peca="${esc(i.k.id)}"`:`data-solto="${esc(i.ps[0].id)}"`;
-function abreAba(){const h=location.hash.slice(1);aba=['numeros','posts','calendario'].includes(h)?h:'numeros';for(const x of['numeros','posts','calendario'])$('v-'+x).hidden=x!==aba;document.querySelectorAll('.abas a').forEach(a=>a.hash==='#'+aba?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(aba==='numeros')for(const r in REDES)desenha(r)}
+function abreAba(){const h=location.hash.slice(1);aba=['numeros','posts','calendario','tendencias'].includes(h)?h:'numeros';for(const x of['numeros','posts','calendario','tendencias'])$('v-'+x).hidden=x!==aba;document.querySelectorAll('.abas a').forEach(a=>a.hash==='#'+aba?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(aba==='numeros')for(const r in REDES)desenha(r)}
 addEventListener('hashchange',()=>{abreAba();scrollTo(0,0)});
-function pintaApp(){pintaCapas();pintaCal();if(peca&&$('dPeca').open)pintaPeca()}
+function pintaApp(){pintaCapas();pintaCal();pintaPesq();if(peca&&$('dPeca').open)pintaPeca()}
 function pintaCapas(){
   const ks=real.pecas,ab=st.fase==='ok',ops=[['','Todos'],...Object.entries(ETP)].filter(([e])=>!e||e===etapa||ks.some(k=>sit(k)===e));
   $('sEtapa').innerHTML=ops.map(([e,t])=>`<button aria-pressed="${e===etapa}" data-e="${e}">${t} ${e?ks.filter(k=>sit(k)===e).length:ks.length}</button>`).join('');
@@ -546,6 +586,102 @@ $('bNova').onclick=()=>abreFicha();
 const passa=n=>{const[a,m]=mesAt.split('-').map(Number);mesAt=iso(new Date(a,m-1+n,1)).slice(0,7);pintaCal()};
 $('mAnt').onclick=()=>passa(-1);$('mProx').onclick=()=>passa(1);$('mHoje').onclick=()=>{mesAt=hoje().slice(0,7);pintaCal()};
 
+/* tendências */
+// Lê as sugestões de busca do Google e do YouTube. O código que vem do Google roda num
+// quadro isolado, sem acesso ao login nem aos dados do app.
+function sugere(ps){return new Promise(ok=>{
+  const f=document.createElement('iframe'),r=ps.map(()=>null),foi=new Set();
+  const us=ps.map(({q,yt})=>'https://suggestqueries.google.com/complete/search?client=chrome&hl=pt-BR&gl=br'+(yt?'&ds=yt':'')+'&q='+encodeURIComponent(q));
+  const fim=()=>{clearTimeout(tm);removeEventListener('message',ouve);f.remove();ok(r)};
+  const ouve=e=>{if(e.source!==f.contentWindow||!Array.isArray(e.data))return;const[i,a]=e.data;if(!Number.isInteger(i)||!ps[i]||foi.has(i))return;foi.add(i);if(Array.isArray(a))r[i]=a.filter(x=>typeof x==='string'&&!/^https?:/.test(x)).slice(0,20);if(foi.size===ps.length)fim()};
+  const tm=setTimeout(fim,12000);addEventListener('message',ouve);
+  f.hidden=true;f.setAttribute('sandbox','allow-scripts');
+  f.srcdoc=`<meta name="referrer" content="no-referrer"><body><script>${JSON.stringify(us)}.forEach((u,i)=>{window['r'+i]=d=>parent.postMessage([i,d&&d[1]],'*');const s=document.createElement('script');s.onerror=()=>parent.postMessage([i,null],'*');s.src=u+'&callback=r'+i;document.body.append(s)})<\/script>`;
+  document.body.append(f)})}
+const MODOS=['*','como *','por que *','qual a diferença *','quando usar *','* para'];
+const PERG=/^(como|por ?que|porque|qual|quais|quando|quanto|onde|quem|o que|para que|é |existe|vale a pena)\b/i;
+let ver=null,lendo=false,pesq=null;
+async function verifica(t){
+  if(lendo)return;lendo=true;const b=$('fBusca').querySelector('button');b.disabled=true;b.textContent='Verificando…';falha('tErro','');
+  try{
+    const ps=[false,true].flatMap(yt=>MODOS.map(m=>({q:m.replace('*',()=>t),yt}))),r=await sugere(ps);
+    if(r.every(x=>x===null)){falha('tErro','O Google não respondeu. Confira a internet ou o bloqueador de anúncios e tente de novo.');return}
+    const lista=yt=>{const vi=new Set([t.toLowerCase()]),o=[];const as=r.filter((_,i)=>ps[i].yt===yt);
+      // Uma de cada modo por vez, para a lista não ficar só com "como".
+      for(let n=0;n<20;n++)for(const a of as){const x=a?.[n]?.trim(),c=x?.toLowerCase();if(!c||vi.has(c))continue;vi.add(c);o.push(x)}
+      return{leu:r.some((a,i)=>ps[i].yt===yt&&a),perg:o.filter(x=>PERG.test(x)).slice(0,12),outros:o.filter(x=>!PERG.test(x)).slice(0,8)}};
+    ver={tema:t,d:hoje(),google:lista(false),youtube:lista(true),id:null};pintaVer();$('tVer').scrollIntoView({behavior:'smooth',block:'start'});
+  }finally{lendo=false;b.disabled=false;b.textContent='Verificar'}
+}
+const foraDe=t=>{const q=encodeURIComponent(t);return[['YouTube: mais vistos do mês','https://www.youtube.com/results?search_query='+q+'&sp=CAMSBAgEEAE%253D'],['TikTok','https://www.tiktok.com/search/video?q='+q],['Instagram','https://www.instagram.com/explore/search/keyword/?q='+q],['Reddit: melhores do ano','https://www.reddit.com/search/?q='+q+'&sort=top&t=year'],['Google Trends','https://trends.google.com/trends/explore?geo=BR&date=today%2012-m&q='+q]]};
+const linksFora=t=>foraDe(t).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('');
+function pintaVer(){
+  if(!ver){$('tVer').innerHTML='';return}
+  const ul=a=>`<ul class="termos">${a.map(x=>`<li><button data-tema="${esc(x)}">${esc(x)}</button></li>`).join('')}</ul>`;
+  const c=(n,cl,o)=>`<section class="cartao ${cl}"><header><h2>${n}</h2></header><div class="corpo">${o.perg.length?`<div><h3>Perguntas</h3>${ul(o.perg)}</div>`:''}${o.outros.length?`<div><h3>Outras buscas</h3>${ul(o.outros)}</div>`:''}${o.perg.length||o.outros.length?'':`<p>${o.leu?'Quase ninguém procura com essas palavras. Tente um tema mais curto.':'Não respondeu desta vez. Tente de novo.'}</p>`}</div></section>`;
+  $('tVer').innerHTML=`<div class="faixa"><div class="dentro" style="padding-top:22px"><h2 style="font-size:clamp(26px,4.6vw,38px);overflow-wrap:anywhere">${esc(ver.tema)}</h2><p style="margin-top:8px">Sugestões de busca de ${dm(ver.d)}. O Google não informa quantas pessoas procuram cada uma. Toque em uma para verificar só ela.</p><div class="sob"><button class="forte" data-guarda ${ver.id?'disabled':''}>${ver.id?'Guardada':'Guardar'}</button>${navigator.share?'<button data-manda="ver">Compartilhar</button>':''}<button data-leva="ver">Copiar texto</button></div></div></div>
+  <div class="faixa"><div class="dentro redes">${c('Google','ig',ver.google)}${c('YouTube','tt',ver.youtube)}</div><div class="dentro fora"><h3>Ver os vídeos e as conversas</h3><div class="sob">${linksFora(ver.tema)}</div></div></div>`;
+}
+function textoVer(v){const p=(n,o)=>[['Perguntas no '+n,o.perg],['Outras buscas no '+n,o.outros]].filter(x=>x[1].length).map(([t,a])=>`## ${t}\n\n${a.map(x=>'- '+x).join('\n')}`);return[`O que os brasileiros digitavam em ${dm(v.d)} sobre "${v.tema}".`,...p('Google',v.google),...p('YouTube',v.youtube)].join('\n\n')}
+// Texto com marcações simples (## título, - lista, 1. lista, **negrito**, [nome](link)) para HTML seguro.
+const solto=t=>esc(t).replace(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function rico(t){let h='',l='';const fecha=()=>{if(l){h+=`</${l}>`;l=''}};
+  for(const x of String(t||'').split(/\r?\n/)){let m;
+    if(!x.trim())continue;
+    if(m=x.match(/^\s*(#{1,6})\s+(.*)/)){fecha();const n=m[1].length<3?3:4;h+=`<h${n}>${solto(m[2])}</h${n}>`}
+    else if(m=x.match(/^\s*(?:([-*•])|(\d+)[.)])\s+(.*)/)){const q=m[1]?'ul':'ol';if(l!==q){fecha();l=q;h+=q==='ol'?`<ol start="${m[2]}">`:'<ul>'}h+=`<li>${solto(m[3])}</li>`}
+    else{fecha();h+=`<p>${solto(x)}</p>`}}
+  fecha();return h}
+// Para mensagem: título e negrito viram *assim*, que o WhatsApp entende.
+const simples=t=>String(t||'').replace(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g,'$1: $2').replace(/\*\*(.+?)\*\*/g,'*$1*').replace(/^[ \t]*#{1,6}[ \t]+(.*)$/gm,(_,x)=>'*'+x.replace(/\*/g,'')+'*');
+const paraMandar=q=>{const p=q==='ver'?{t:'Buscas: '+ver.tema,texto:textoVer(ver)}:real.pesq.find(x=>x.id===pesq);return{t:p.t,texto:`*${p.t}*\n\n${simples(p.texto)}`}};
+async function manda(q){const p=paraMandar(q);try{await navigator.share({title:p.t,text:p.texto})}catch(e){if(e?.name!=='AbortError')copia(p.texto)}}
+function pintaPesq(){
+  const ab=st.fase==='ok';
+  $('pesquisas').innerHTML=real.pesq.length?`<ul class="lista">${real.pesq.map(p=>`<li><button data-pesq="${esc(p.id)}"><strong>${esc(p.t)}</strong><small class="dir">${valida(p.d||'')?dm(p.d):''}</small><small>${p.tipo==='busca'?'Verificação de buscas':'Pesquisa completa'}</small></button></li>`).join('')}</ul>`:`<div class="vazio"><span>${real.pesq.erro?'As pesquisas não abriram. Confira a internet e abra a página de novo.':ab?'Nenhuma pesquisa guardada ainda. Verifique um tema e toque em Guardar.':'As pesquisas ainda não abriram.'}</span></div>`;
+  if(pesq&&$('dPesq').open&&!real.pesq.some(p=>p.id===pesq))$('dPesq').close();
+}
+function abrePesq(id){const p=real.pesq.find(x=>x.id===id);if(!p)return;pesq=id;$('qTit').textContent=p.t;
+  $('qTexto').innerHTML=`<div class="sob">${navigator.share?'<button class="forte" data-manda="pesq">Compartilhar</button>':''}<button data-leva="pesq">Copiar texto</button>${/^https:\/\//.test(p.link||'')?`<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Abrir relatório</a>`:''}</div>${rico(p.texto)}${p.tema?`<h3>Ver como está agora</h3><div class="sob"><button data-tema="${esc(p.tema)}">Verificar de novo</button>${linksFora(p.tema)}</div>`:''}<div class="sob" style="margin-top:22px"><button class="liso" data-apaga>Apagar pesquisa</button></div>`;
+  if(!$('dPesq').open)$('dPesq').showModal();$('dPesq').scrollTop=0}
+const PEDIDO=o=>`Você é um estrategista de conteúdo digital e pesquisador de tendências. Faça uma pesquisa aprofundada na internet e nas redes sociais (Instagram, TikTok, YouTube, Reddit, Google Trends e buscas) para descobrir o que está funcionando agora e o que o público mais procura sobre este tema:
+
+Tema: ${o.tema}
+Público: ${o.pub}
+Formato principal: ${o.for}
+Objetivo: ${o.obj}
+
+Entregue um relatório prático dividido em:
+1. Dores e dúvidas mais buscadas agora: perguntas exatas, frustrações e problemas no Google, Reddit, TikTok e comentários de vídeos.
+2. Formatos e ganchos que estão dando certo: estruturas de vídeo, títulos, primeiros 3 segundos e visual com mais engajamento e compartilhamentos.
+3. Temas em alta e lacunas: o que está viralizando e o que o público pede, mas quase ninguém ensina bem.
+4. Exemplos reais: de 3 a 5 pautas, tendências ou discussões, com links.
+5. Plano de ação: 5 ideias prontas para esta semana, cada uma com tema e ângulo, primeira frase e formato ideal.
+
+Regras:
+- Use buscas reais e recentes, de preferência dos últimos 6 a 12 meses.
+- Se uma rede for fechada, use buscas abertas na web e diga o que você conseguiu verificar.
+- Seja direto e focado em retenção e conversão.
+
+No fim, guarde o resultado na aba Tendências do nosso site.`;
+$('fBusca').onsubmit=e=>{e.preventDefault();const t=$('tTema').value.trim().replace(/\s+/g,' ');if(!t){falha('tErro','Escreva um tema.');$('tTema').focus();return}$('tTema').blur();verifica(t)};
+$('bPedido').onclick=()=>{falha('oErro','');$('oTema').value=ver?.tema||'Ensino de inglês para brasileiros';$('oPub').value='Adultos brasileiros que travam na hora de falar inglês';$('oFor').value='Vídeos curtos para Reels e TikTok, e carrosséis';$('oObj').value='Crescer o alcance orgânico';$('dPedido').showModal()};
+$('fPedido').onsubmit=async e=>{e.preventDefault();const o={tema:$('oTema').value.trim(),pub:$('oPub').value.trim(),for:$('oFor').value.trim(),obj:$('oObj').value.trim()};if(!Object.values(o).every(Boolean))return falha('oErro','Preencha os quatro campos.');
+  try{await navigator.clipboard.writeText(PEDIDO(o));$('dPedido').close();avisa('Pedido copiado. Cole na conversa com o Claude.')}catch{falha('oErro','O navegador não deixou copiar. Tente de novo.')}};
+$('bCola').onclick=()=>{if(!pronto())return;falha('cErro','');$('fCola').reset();$('dCola').showModal()};
+$('fCola').onsubmit=e=>{e.preventDefault();falha('cErro','');const t=$('cNome').value.trim(),texto=$('cTexto').value.trim(),link=$('cLink').value.trim();if(!t)return falha('cErro','Dê um nome à pesquisa.');if(!texto&&!link)return falha('cErro','Cole o texto ou o link.');if(link&&!/^https:\/\/\S+$/.test(link))return falha('cErro','O link precisa começar com https://');
+  salva('cErro','dCola',()=>st.db.collection('pesquisas').doc().set({t,tipo:'relatorio',d:hoje(),texto,link}),'Pesquisa guardada.')};
+function guardaVer(){const v=ver;faz(async()=>{const r=st.db.collection('pesquisas').doc();await r.set({t:'Buscas: '+v.tema,tema:v.tema,tipo:'busca',d:v.d,texto:textoVer(v)});v.id=r.id;if(ver===v)pintaVer()},'Verificação guardada.')}
+function apagaPesq(){const p=real.pesq.find(x=>x.id===pesq);if(!p)return;const{id,...b}=p;$('dPesq').close();faz(async()=>{await st.db.doc('pesquisas/'+id).delete();if(ver?.id===id){ver.id=null;pintaVer()}},'Pesquisa apagada.',()=>st.db.doc('pesquisas/'+id).set(b))}
+$('v-tendencias').addEventListener('click',cliqueT);$('dPesq').addEventListener('click',cliqueT);
+function cliqueT(e){const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+  if(x.tema){$('dPesq').close();$('tTema').value=x.tema;verifica(x.tema)}
+  else if(x.pesq)abrePesq(x.pesq);
+  else if('guarda'in x)guardaVer();
+  else if(x.manda)manda(x.manda);
+  else if(x.leva)copia(paraMandar(x.leva).texto);
+  else if('apaga'in x)apagaPesq()}
+
 /* repõe o que estava sendo digitado quando a página é atualizada */
 const hot=window.claude?.hot,DS=['dNum','dPost','dMeta','dData','dFicha'];
 hot?.snapshot?.(()=>{const d=DS.find(i=>$(i).open);return{ex:st.ex,d,editando,ficha,mesAt,c:d?[...$(d).querySelectorAll('input:not([type=file]),select,textarea')].map(x=>[x.id,x.type==='checkbox'?x.checked:x.value,x.id==='xPeca'?x.innerHTML:null]):[]}});
@@ -564,6 +700,8 @@ let lw=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerW
   ouve('m',db.collection('meses').limit(1000),s=>{const o={ig:[],tt:[]};for(const x of s.docs){const b=x.data();if(!o[b.rede]||!/^\d{4}-\d\d$/.test(b.mes))continue;for(const[k,v]of Object.entries(b.dias||{})){const d=b.mes+'-'+k;if(valida(d)&&v&&Object.keys(MET).some(m=>ehNum(v[m])))o[b.rede].push({d,...Object.fromEntries(Object.keys(MET).map(m=>[m,v[m]]))})}}for(const k in o)o[k].sort((a,b)=>a.d<b.d?-1:1);real.dias=o});
   ouve('p',db.collection('posts').limit(1000),s=>{real.posts=s.docs.map(x=>({...x.data(),id:x.id})).filter(p=>REDES[p.rede]&&typeof p.d==='string'&&valida(p.d))});
   ouve('k',db.collection('pecas').limit(1000),s=>{real.pecas=s.docs.map(x=>({...x.data(),id:x.id})).filter(k=>typeof k.t==='string'&&k.t)});
+  // Fora de "ouve": se só as pesquisas falharem, o resto do app continua abrindo.
+  db.collection('pesquisas').onSnapshot(s=>{real.pesq=s.docs.map(x=>({...x.data(),id:x.id})).filter(p=>typeof p.t==='string'&&p.t).sort((a,b)=>(a.d||'')<(b.d||'')?1:-1);pintaPesq()},()=>{real.pesq.erro=true;pintaPesq()});
   ouve('c',db.collection('config'),s=>{for(const x of s.docs){if(x.id==='metas')real.metas=x.data();if(x.id==='conexao')real.con=x.data()}});
 })();
 }

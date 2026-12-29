@@ -9,6 +9,7 @@ App para organizar os posts de inglês do [@callmejeansilva](https://www.instagr
 - **Números:** seguidores, visualizações, metas e os posts que mais funcionaram.
 - **Posts:** biblioteca de vídeos e carrosséis, com capa e texto para copiar.
 - **Calendário:** datas sugeridas, marcadas e publicadas.
+- **Tendências:** o que os brasileiros digitam no Google e no YouTube sobre um tema, e as pesquisas guardadas, para copiar ou compartilhar.
 
 O app só organiza. Ele não publica nada nas redes.
 
@@ -26,6 +27,7 @@ Para trocar a senha, use o painel do Supabase, em Authentication > Users.
 - `app/nuvem.js`: o login e a ligação com o Supabase.
 - `app/vendor/`: a biblioteca do Supabase para o navegador.
 - `supabase/base.sql`: as tabelas e as regras de acesso do banco.
+- `supabase/pesquisas.sql`: ajuste para um banco criado antes da aba Tendências.
 - `app/img/`: os pôsteres do topo da página.
 - `vercel.json`: diz ao Vercel para publicar só a pasta `app`.
 - `textos/`: os textos prontos para Instagram e TikTok.
@@ -47,4 +49,5 @@ Tudo fica na tabela `documentos`, separado por coleção. Os vídeos e imagens f
 | `meses` | seguidores, visualizações e visitas ao perfil, por dia e por rede |
 | `pecas` | cada vídeo ou carrossel: título, situação, capa, arquivos, textos e anotações |
 | `posts` | cada peça em uma rede: data, estado (sugerida, marcada ou publicada) e resultados |
+| `pesquisas` | cada pesquisa de tendências: título, tema, data, tipo (`busca` ou `relatorio`), texto e link |
 | `config` | metas e situação da leitura automática dos números |

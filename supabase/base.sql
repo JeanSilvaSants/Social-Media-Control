@@ -30,7 +30,7 @@ revoke all on function privado.eh_dono() from public, anon;
 grant execute on function privado.eh_dono() to authenticated;
 
 create table public.documentos (
-  colecao text not null check (colecao in ('meses','posts','pecas','config')),
+  colecao text not null check (colecao in ('meses','posts','pecas','config','pesquisas')),
   id text not null check (id ~ '^[A-Za-z0-9_-]{1,100}$'),
   dados jsonb not null check (jsonb_typeof(dados) = 'object'),
   atualizado timestamptz not null default now(),
